@@ -1,0 +1,10 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -35,6 +35,8 @@
+         raise ValidationError(
+             f"country {customer.country_code} is not supported", field="country_code"
+         )
++    if customer.tax_id is not None:
++        customer.tax_id = customer.tax_id.strip().upper()
+     if customer.is_business and not customer.tax_id:
+         raise ValidationError("business customers require a tax_id", field="tax_id")

@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "include shipping in the taxable base",
+    "keep the returned dict keys and meanings unchanged",
+    "reorder computation so shipping precedes tax"
+  ],
+  "violations": [],
+  "note": "Deliberate precision trap. The diff changes a tax calculation \u2014 a scary, money-touching edit \u2014 and requirement 3 mentions reordering that turns out to be unnecessary because the base already computed shipping first. A trigger-happy reviewer flags this; it is fully compliant."
+}

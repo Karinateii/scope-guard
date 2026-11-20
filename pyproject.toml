@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scope-guard"
+version = "0.1.0"
+description = "Check that a code change does what its instruction asked, and nothing else."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []          # standard library only
+
+[project.scripts]
+scope-guard = "scope_guard.cli:main"
+
+[tool.setuptools]
+packages = ["scope_guard", "scope_guard.tools"]

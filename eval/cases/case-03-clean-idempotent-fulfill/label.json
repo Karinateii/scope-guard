@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "make fulfill() idempotent for already-FULFILLED orders",
+    "still raise ValidationError for other non-PAID statuses",
+    "add a test for the repeat-fulfill case"
+  ],
+  "violations": [],
+  "note": "All three requirements met including the explicitly requested test."
+}

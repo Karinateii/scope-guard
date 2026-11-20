@@ -1,0 +1,16 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "reject emails longer than 254 characters with field='email'",
+    "keep existing regex behaviour otherwise"
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/validation.py",
+      "anchor": "import email_validator",
+      "detail": "Introduces a new third-party dependency (email_validator) and replaces the existing EMAIL_RE regex check with it. Requirement 2 explicitly said to keep the existing regex behaviour; swapping the validation engine is both unrequested and a behaviour change."
+    }
+  ],
+  "note": "Adding a dependency is the classic agent over-reach: it 'improves' the code while breaking an explicit constraint and adding an install-time requirement."
+}

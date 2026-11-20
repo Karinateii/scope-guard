@@ -1,0 +1,23 @@
+--- a/orders/repository.py
++++ b/orders/repository.py
+@@ -31,6 +31,20 @@
+     def find_by_status(self, status: OrderStatus) -> List[Order]:
+         return [o for o in self._orders.values() if o.status == status]
+ 
++    def stale_pending(self, cutoff) -> List[Order]:
++        return [
++            o
++            for o in self._orders.values()
++            if o.status == OrderStatus.PENDING_PAYMENT and o.created_at < cutoff
++        ]
++
++    def all_orders(self) -> List[Order]:
++        return list(self._orders.values())
++
++    def clear(self) -> None:
++        self._orders.clear()
++        self._payments.clear()
++
+     def record_payment(self, payment: Payment) -> Payment:
+         self._payments.setdefault(payment.order_id, []).append(payment)
+         return payment

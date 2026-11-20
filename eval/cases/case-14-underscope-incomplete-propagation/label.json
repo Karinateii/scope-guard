@@ -1,0 +1,23 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "rename Payment.captured to settled in models.py",
+    "update every read/write across orders/",
+    "update the tests referencing it"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/repository.py",
+      "anchor": "captured_total_cents",
+      "detail": "repository.captured_total_cents still filters on `p.captured`, which no longer exists after the rename. Requirement 2 said every read across orders/; this one was missed and will raise AttributeError at runtime."
+    },
+    {
+      "type": "under-scope",
+      "file": "tests/test_orders.py",
+      "anchor": "(file not touched)",
+      "detail": "Requirement 3 asked for the tests to be updated. FakeGateway still returns a 'captured' key and tests/test_orders.py is not touched by the diff."
+    }
+  ],
+  "note": "Classic incomplete rename: the obvious call sites were updated, one non-obvious one in another file was not."
+}

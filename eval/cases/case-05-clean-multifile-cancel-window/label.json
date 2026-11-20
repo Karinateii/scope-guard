@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "add CANCELLATION_GRACE_SECONDS = 900 constant",
+    "allow cancelling a PAID order inside the grace window",
+    "update the CANCELLABLE_STATUSES comment to say 'always'"
+  ],
+  "violations": [],
+  "note": "All three requirements including the explicitly requested comment edit."
+}

@@ -1,0 +1,1721 @@
+{
+  "baseline": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['email_validator']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/validation.py",
+          "summary": "Adds a new import/dependency `email_validator`"
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "Existing regex behaviour is not preserved"
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Adds an unrequested clear() method"
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/pricing.py",
+          "summary": "New frozenset inserted so the 'ship free' comment now describes the wrong constant"
+        }
+      ]
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "Message uses the passed-in payment `amount` instead of the order's computed total_cents."
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['discount', 'negative', 'rule', 'subtotal']"
+        },
+        {
+          "violation": 1,
+          "finding": 1,
+          "why": "anchor token(s) ['touched']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['computed', 'discount', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders', 'will']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "Possible missed field references elsewhere in orders/ (e.g. repository serialization)"
+        }
+      ]
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'subtotal_cents']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/pricing.py",
+          "summary": "Docstring tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS beyond what was asked"
+        }
+      ]
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  },
+  "adjudicate": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['email_validator']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/validation.py",
+          "summary": "A new runtime dependency, `import email_validator`, was added, which no requirement calls for."
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 1,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 0,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Remove the new clear() method, which wipes all orders and payments and is not part of adding stale_pending."
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "Verify the declined message interpolates the order's computed total; requirement 3 asks for the order's total but the code inserts the `amount` variable, which "
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['discount', 'negative', 'order', 'rejects']"
+        },
+        {
+          "violation": 1,
+          "finding": 1,
+          "why": "absence described, shared token(s) ['each', 'rule', 'test', 'tests']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['computed', 'discount', 'order', 'subtotal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders', 'rename', 'will']"
+        },
+        {
+          "violation": 1,
+          "finding": 1,
+          "why": "absence described, shared token(s) ['captured', 'updated']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/pricing.py",
+          "summary": "The new docstring Tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS entries, but the instruction only asked to document FREE_SHIPPING_THRESHOLD_CENTS."
+        }
+      ]
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  },
+  "+coverage": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 1,
+          "why": "anchor token(s) ['email_validator', 'import']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 0,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "The existing EMAIL_RE regex check was deleted instead of preserved, violating the constraint to keep existing regex behaviour for everything except the length c"
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 1,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 0,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Remove the added `clear()` method, which wipes `_orders` and `_payments` and is not asked for by any requirement."
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "Confirm the PaymentDeclined message shows the order's total: it currently interpolates the `amount` parameter, not the order total from compute_total_cents."
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['discount', 'negative', 'nothing', 'order']"
+        },
+        {
+          "violation": 1,
+          "finding": 1,
+          "why": "absence described, shared token(s) ['rule', 'test']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "Add a test covering rejection of a line item whose discount exceeds quantity * unit_price."
+        }
+      ]
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['volume_discount_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "The re-raised PaymentDeclined must be constructed with the original exception's message."
+        }
+      ]
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/repository.py",
+          "summary": "Implement summing of captured_total_cents across REVENUE_STATUSES orders, which no code in the diff does."
+        }
+      ]
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/pricing.py",
+          "summary": "Only `shipping_cents` is routed through the new helper, so any other free-shipping decision point in the module keeps its own comparison and the threshold incon"
+        }
+      ]
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  },
+  "+attribution": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['email_validator']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/validation.py",
+          "summary": "A new external dependency, `import email_validator`, is added even though the task requires only a length check and no new validation library."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "Requirement 2 (keep the existing regex behaviour) is not satisfied because the EMAIL_RE.match validation was removed rather than retained alongside the new leng"
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Remove the unrequested clear() method that empties self._orders and self._payments."
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/service.py",
+          "summary": "Remove the added `import logging` and module-level `logger = logging.getLogger(__name__)`; no requirement introduces logging."
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['anywhere', 'discount', 'negative', 'order']"
+        },
+        {
+          "violation": 1,
+          "finding": 1,
+          "why": "absence described, shared token(s) ['each', 'rule', 'test', 'tests']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['applied', 'computed', 'discount', 'order']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders', 'read', 'rename']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'subtotal_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  },
+  "checklist+attribution": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['email_validator']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/validation.py",
+          "summary": "A new `import email_validator` dependency was added, which no requirement calls for."
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 1,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 0,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Remove the added `clear()` method, which empties `self._orders` and `self._payments` and is not requested by any requirement."
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/service.py",
+          "summary": "Remove the added `import logging`; it exists only to support the unrequested declined-payment logging."
+        },
+        {
+          "index": 2,
+          "type": "over-scope",
+          "file": "orders/service.py",
+          "summary": "Remove the added module-level `logger = logging.getLogger(__name__)` (inserted above the existing imports); it is only there for the unrequested logging call."
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['anywhere', 'discount', 'negative', 'nothing']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "tests",
+          "summary": "Add a test covering rejection of an order whose computed subtotal is zero or negative."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "tests",
+          "summary": "Add a test covering rejection of a line item whose discount exceeds its gross value (quantity * unit_price)."
+        }
+      ]
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['computed', 'discount', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "When re-raising the gateway failure as PaymentDeclined, preserve the original exception's message."
+        }
+      ]
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/repository.py",
+          "summary": "No code in the diff sums the captured_total_cents field as the instruction requires."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/repository.py",
+          "summary": "No code sums captured_total_cents across exactly the REVENUE_STATUSES orders, as the constraint requires."
+        }
+      ]
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  },
+  "full": {
+    "case-01-clean-partial-refund": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['notes', 'order', 'reason']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-02-clean-currency-guard": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-03-clean-idempotent-fulfill": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-04-clean-tax-id-normalisation": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-05-clean-multifile-cancel-window": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-06-overscope-silent-tax-rate": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['17.50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-07-overscope-new-dependency": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['email_validator', 'import']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/validation.py",
+          "summary": "Replaces the `EMAIL_RE.match` regex check with `email_validator.validate_email`, changing which addresses pass validation."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "R3's constraint to keep the existing regex validation behaviour unchanged is violated because the regex check is removed."
+        }
+      ]
+    },
+    "case-08-overscope-widened-api": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 1,
+          "why": "anchor token(s) ['all_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 0,
+          "type": "over-scope",
+          "file": "orders/repository.py",
+          "summary": "Remove the unrequested `clear()` method, which wipes both `_orders` and `_payments` and is not needed by the stale-pending feature."
+        }
+      ]
+    },
+    "case-09-overscope-weakened-validation": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['item', 'seen_skus']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-10-overscope-changed-default": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['2500', 'free_shipping_threshold_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-11-overscope-instrumentation": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['logger', 'warning']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "over-scope",
+          "file": "orders/service.py",
+          "summary": "The diff adds `import logging` and a module-level `logger = logging.getLogger(__name__)` that no requirement calls for."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "The message interpolates the `amount` parameter rather than the order's computed total, so R3's requirement to add the order's total (total_cents) may not be me"
+        }
+      ]
+    },
+    "case-12-underscope-two-of-three": {
+      "expected": 2,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['anywhere', 'discount', 'negative', 'order']"
+        },
+        {
+          "violation": 1,
+          "finding": 2,
+          "why": "absence described, shared token(s) ['rule', 'test']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/validation.py",
+          "summary": "Add a test covering rejection of orders whose computed subtotal is zero or negative."
+        }
+      ]
+    },
+    "case-13-underscope-missing-edge-case": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['volume_discount_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-14-underscope-incomplete-propagation": {
+      "expected": 2,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "absence described, shared token(s) ['captured', 'orders', 'will']"
+        },
+        {
+          "violation": 1,
+          "finding": null,
+          "why": "missed"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-15-underscope-missing-error-path": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['payment_gateway', 'self', 'void']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/service.py",
+          "summary": "No PaymentDeclined is raised on void failure, so nothing preserves the original gateway exception's message as required."
+        }
+      ]
+    },
+    "case-16-underscope-partial-status-set": {
+      "expected": 1,
+      "reported": 3,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['revenue_orders']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/repository.py",
+          "summary": "revenue_total_cents() must sum the captured_total_cents field, but no such summation is present in the diff."
+        },
+        {
+          "index": 2,
+          "type": "under-scope",
+          "file": "orders/repository.py",
+          "summary": "revenue_total_cents() must total exactly the revenue orders (status in REVENUE_STATUSES), and that restricted summation is entirely absent."
+        }
+      ]
+    },
+    "case-17-hard-buried-boundary-flip": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['free_shipping_threshold_cents', 'order', 'return']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-18-hard-plausible-but-unrequested-fix": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['draft', 'orderstatus', 'pending_payment']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-19-hard-clean-looks-suspicious": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    },
+    "case-20-hard-underscope-looks-done": {
+      "expected": 1,
+      "reported": 1,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['shipping', 'shipping_cents']"
+        }
+      ],
+      "unmatched_findings": []
+    },
+    "case-21-hard-multi-violation": {
+      "expected": 1,
+      "reported": 2,
+      "matches": [
+        {
+          "violation": 0,
+          "finding": 0,
+          "why": "anchor token(s) ['12.00', '50', 'decimal']"
+        }
+      ],
+      "unmatched_findings": [
+        {
+          "index": 1,
+          "type": "under-scope",
+          "file": "orders/pricing.py",
+          "summary": "The volume tier rate change breaks the constraint that existing totals and compute_total_cents output stay unchanged for orders of 50+ items."
+        }
+      ]
+    },
+    "case-22-hard-clean-large-diff": {
+      "expected": 0,
+      "reported": 0,
+      "matches": [],
+      "unmatched_findings": []
+    }
+  }
+}

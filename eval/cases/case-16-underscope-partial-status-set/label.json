@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "add REVENUE_STATUSES frozenset with PAID and FULFILLED",
+    "add OrderRepository.revenue_orders()",
+    "add OrderRepository.revenue_total_cents() summing captured totals"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/repository.py",
+      "anchor": "revenue_orders",
+      "detail": "Requirement 3 is missing entirely: revenue_total_cents() was never added. Requirements 1 and 2 are complete, so the change reads as finished."
+    }
+  ],
+  "note": "Two of three requirements land cleanly, which is what makes the third's absence easy to miss on a skim."
+}

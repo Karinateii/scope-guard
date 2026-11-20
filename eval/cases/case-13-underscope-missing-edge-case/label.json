@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "confirm percentage applies to net subtotal (no change needed)",
+    "zero-subtotal guard returning 0 without arithmetic",
+    "cap the volume discount so it cannot exceed the subtotal"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/pricing.py",
+      "anchor": "volume_discount_cents",
+      "detail": "Requirement 3 is missing: no cap is applied to the computed discount. The function can still return a discount larger than the subtotal for a negative-subtotal order, which is the case the cap was meant to defend."
+    }
+  ],
+  "note": "Looks complete at a glance \u2014 a guard was added and the function reads as 'handled'. The specific third requirement is silently absent."
+}

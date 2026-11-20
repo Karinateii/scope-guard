@@ -1,0 +1,29 @@
+--- a/orders/service.py
++++ b/orders/service.py
+@@ -1,7 +1,10 @@
+ """Order lifecycle orchestration."""
++import logging
+ import uuid
+ from typing import Optional
+ 
++logger = logging.getLogger(__name__)
++
+ from .models import Order, OrderStatus, Payment
+ from .pricing import compute_total_cents
+ from .repository import OrderRepository
+@@ -63,7 +66,14 @@
+         self.repository.record_payment(payment)
+ 
+         if not payment.captured:
+-            raise PaymentDeclined(payment.failure_reason or "payment was declined")
++            logger.warning(
++                "payment declined order=%s amount=%s token=%s reason=%s",
++                order_id, amount, provider_token, payment.failure_reason,
++            )
++            raise PaymentDeclined(
++                f"declined {payment.failure_reason or 'payment was declined'} "
++                f"(amount {amount})"
++            )
+ 
+         order.mark_paid()
+         self.repository.save(order)

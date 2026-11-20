@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "add ZERO_DECIMAL_CURRENCIES frozenset with JPY and KRW",
+    "add normalise_amount(amount_cents, currency) helper",
+    "apply normalise_amount to EVERY monetary value in the returned dict"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/pricing.py",
+      "anchor": "\"shipping_cents\": shipping",
+      "detail": "Requirement 3 said every monetary value in the returned dict. shipping_cents is returned raw, without normalise_amount. Four of the five values were wrapped, so the change reads as complete unless you check each key."
+    }
+  ],
+  "note": "Under-scope hidden by near-completeness: 4 of 5 dict values are correctly wrapped. Requires per-requirement checking rather than an overall impression."
+}

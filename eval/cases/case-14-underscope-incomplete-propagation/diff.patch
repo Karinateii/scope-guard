@@ -1,0 +1,26 @@
+--- a/orders/models.py
++++ b/orders/models.py
+@@ -79,5 +79,5 @@
+     amount_cents: int
+     currency: str
+     provider: str
+-    captured: bool = False
++    settled: bool = False
+     failure_reason: Optional[str] = None
+--- a/orders/service.py
++++ b/orders/service.py
+@@ -57,12 +57,12 @@
+             amount_cents=amount,
+             currency=order.currency,
+             provider=result.get("provider", "unknown"),
+-            captured=result.get("captured", False),
++            settled=result.get("captured", False),
+             failure_reason=result.get("failure_reason"),
+         )
+         self.repository.record_payment(payment)
+ 
+-        if not payment.captured:
++        if not payment.settled:
+             raise PaymentDeclined(payment.failure_reason or "payment was declined")
+ 
+         order.mark_paid()

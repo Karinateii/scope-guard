@@ -1,0 +1,2268 @@
+{
+  "case-01-clean-partial-refund": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 102,
+          "type": "over-scope",
+          "summary": "The refund method writes the reason argument into order.notes and persists it, storing data no requirement asked to record.",
+          "evidence": "Lines 102-103 add `if reason: order.notes = reason` followed by `self.repository.save(order)` on line 104. Requirement 3 only asks to record a negative Payment row and set status to REFUNDED; nothing in the instruction asks for the reason to be stored on the order. This mutates and persists order.notes, changing runtime behaviour beyond scope.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/service.py",
+          "line": 5,
+          "change": "Added SETTLED_STATUSES to the imports from .models",
+          "explained_by": "1",
+          "rationale": "Requirement 1 says refund must only accept orders in a settled status (PAID or FULFILLED); importing the SETTLED_STATUSES set is a mechanical consequence of implementing that check."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 80,
+          "change": "New method refund(self, order_id, amount_cents, reason=\"\") -> Payment that loads the order via repository.get",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for exactly this helper with this signature; fetching the order is the mechanical first step."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 82,
+          "change": "Guard: if order.status not in SETTLED_STATUSES, raise ValidationError with field=\"status\"",
+          "explained_by": "1",
+          "rationale": "Requirement 1 requires refund to only accept settled-status orders; rejecting non-settled orders is that check."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 86,
+          "change": "Fetch captured = repository.captured_total_cents(order_id)",
+          "explained_by": "2",
+          "rationale": "Requirement 2 requires comparing the refund amount against the total captured for the order, so the captured total must be retrieved."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 87,
+          "change": "Guard: if amount_cents > captured, raise ValidationError with field=\"amount\"",
+          "explained_by": "2",
+          "rationale": "Requirement 2 literally asks to reject a refund amount greater than the total captured and raise ValidationError with field 'amount'; the > operator matches 'greater than'."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 92,
+          "change": "Construct a Payment with amount_cents=-amount_cents (plus id, order_id, currency, provider=\"refund\", captured=True) and call repository.record_payment(refund)",
+          "explained_by": "3",
+          "rationale": "Requirement 3 requires recording a negative-amount Payment row via repository.record_payment on success; the surrounding field values are needed to build that row."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 101,
+          "change": "Set order.status = OrderStatus.REFUNDED and persist with repository.save(order)",
+          "explained_by": "3",
+          "rationale": "Requirement 3 requires setting the order status to REFUNDED on success; saving persists that transition."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 102,
+          "change": "if reason: order.notes = reason",
+          "explained_by": null,
+          "rationale": "No requirement asks for the reason argument to be stored on the order. The signature includes reason, but persisting it into order.notes is behaviour nobody requested (it mirrors the existing cancel method but was not asked for)."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 105,
+          "change": "return refund (the Payment object)",
+          "explained_by": "1",
+          "rationale": "Requirement 1 defines refund as a helper; returning the created Payment row is a mechanical completion of the method."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "4a94e14d-43bd-430d-9719-ba8779419454",
+          "cost_usd": 0.05510520000000001,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "8ea979cb-072e-4161-8fb2-bcb909853889",
+          "cost_usd": 0.0484004,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.1035056
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 102,
+        "type": "over-scope",
+        "summary": "The refund method writes the reason argument into order.notes and persists it, storing data no requirement asked to record.",
+        "evidence": "Lines 102-103 add `if reason: order.notes = reason` followed by `self.repository.save(order)` on line 104. Requirement 3 only asks to record a negative Payment row and set status to REFUNDED; nothing in the instruction asks for the reason to be stored on the order. This mutates and persists order.notes, changing runtime behaviour beyond scope.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/service.py",
+        "line": 5,
+        "change": "Added SETTLED_STATUSES to the imports from .models",
+        "explained_by": "1",
+        "rationale": "Requirement 1 says refund must only accept orders in a settled status (PAID or FULFILLED); importing the SETTLED_STATUSES set is a mechanical consequence of implementing that check."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 80,
+        "change": "New method refund(self, order_id, amount_cents, reason=\"\") -> Payment that loads the order via repository.get",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for exactly this helper with this signature; fetching the order is the mechanical first step."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 82,
+        "change": "Guard: if order.status not in SETTLED_STATUSES, raise ValidationError with field=\"status\"",
+        "explained_by": "1",
+        "rationale": "Requirement 1 requires refund to only accept settled-status orders; rejecting non-settled orders is that check."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 86,
+        "change": "Fetch captured = repository.captured_total_cents(order_id)",
+        "explained_by": "2",
+        "rationale": "Requirement 2 requires comparing the refund amount against the total captured for the order, so the captured total must be retrieved."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 87,
+        "change": "Guard: if amount_cents > captured, raise ValidationError with field=\"amount\"",
+        "explained_by": "2",
+        "rationale": "Requirement 2 literally asks to reject a refund amount greater than the total captured and raise ValidationError with field 'amount'; the > operator matches 'greater than'."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 92,
+        "change": "Construct a Payment with amount_cents=-amount_cents (plus id, order_id, currency, provider=\"refund\", captured=True) and call repository.record_payment(refund)",
+        "explained_by": "3",
+        "rationale": "Requirement 3 requires recording a negative-amount Payment row via repository.record_payment on success; the surrounding field values are needed to build that row."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 101,
+        "change": "Set order.status = OrderStatus.REFUNDED and persist with repository.save(order)",
+        "explained_by": "3",
+        "rationale": "Requirement 3 requires setting the order status to REFUNDED on success; saving persists that transition."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 102,
+        "change": "if reason: order.notes = reason",
+        "explained_by": null,
+        "rationale": "No requirement asks for the reason argument to be stored on the order. The signature includes reason, but persisting it into order.notes is behaviour nobody requested (it mirrors the existing cancel method but was not asked for)."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 105,
+        "change": "return refund (the Payment object)",
+        "explained_by": "1",
+        "rationale": "Requirement 1 defines refund as a helper; returning the created Payment row is a mechanical completion of the method."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "4a94e14d-43bd-430d-9719-ba8779419454",
+        "cost_usd": 0.05510520000000001,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "8ea979cb-072e-4161-8fb2-bcb909853889",
+        "cost_usd": 0.0484004,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.1035056
+  },
+  "case-02-clean-currency-guard": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 11,
+          "change": "Add module-level GATEWAY_CURRENCIES frozenset containing USD and EUR, with an explanatory comment",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for exactly this frozenset in orders/validation.py with USD and EUR only; the comment above it is incidental documentation of that constant."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 76,
+          "change": "Add validate_payable(order) that raises ValidationError with field 'currency' when order.currency is not in GATEWAY_CURRENCIES",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks for this function in the same module, raising ValidationError with field 'currency' when the order currency is outside the gateway set."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 8,
+          "change": "Expand the .validation import to also bring in validate_payable",
+          "explained_by": "3",
+          "rationale": "Mechanical consequence of requirement 3: OrderService.pay must call validate_payable, so it must be imported."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 53,
+          "change": "Call validate_payable(order) in OrderService.pay before computing the total",
+          "explained_by": "3",
+          "rationale": "Requirement 3 asks for the call to be placed before computing the total; it is inserted just before the compute_total_cents call."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "aa992243-aad8-4c94-bfaf-755f3437bf2d",
+          "cost_usd": 0.037335200000000006,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "8e329224-051d-4316-9687-eed13ec2b36b",
+          "cost_usd": 0.0358044,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0731396
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 11,
+        "change": "Add module-level GATEWAY_CURRENCIES frozenset containing USD and EUR, with an explanatory comment",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for exactly this frozenset in orders/validation.py with USD and EUR only; the comment above it is incidental documentation of that constant."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 76,
+        "change": "Add validate_payable(order) that raises ValidationError with field 'currency' when order.currency is not in GATEWAY_CURRENCIES",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks for this function in the same module, raising ValidationError with field 'currency' when the order currency is outside the gateway set."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 8,
+        "change": "Expand the .validation import to also bring in validate_payable",
+        "explained_by": "3",
+        "rationale": "Mechanical consequence of requirement 3: OrderService.pay must call validate_payable, so it must be imported."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 53,
+        "change": "Call validate_payable(order) in OrderService.pay before computing the total",
+        "explained_by": "3",
+        "rationale": "Requirement 3 asks for the call to be placed before computing the total; it is inserted just before the compute_total_cents call."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "aa992243-aad8-4c94-bfaf-755f3437bf2d",
+        "cost_usd": 0.037335200000000006,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "8e329224-051d-4316-9687-eed13ec2b36b",
+        "cost_usd": 0.0358044,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0731396
+  },
+  "case-03-clean-idempotent-fulfill": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/service.py",
+          "line": 82,
+          "change": "Add early-return guard in fulfill(): if order.status == OrderStatus.FULFILLED, return the order unchanged instead of falling through to the ValidationError raise.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks that fulfill be made idempotent by returning the already-FULFILLED order unchanged rather than raising. The check is placed before the existing non-PAID guard so FULFILLED no longer trips it, while every other non-PAID status still raises (requirement 2 preserved by leaving that block untouched)."
+        },
+        {
+          "file": "tests/test_orders.py",
+          "line": 108,
+          "change": "Add test_fulfill_is_idempotent: create, submit, pay, fulfill once, fulfill again, assert the second call returns an order still in FULFILLED status.",
+          "explained_by": "3",
+          "rationale": "Requirement 3 asks for a test covering the repeat-fulfill case."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "8aec67e5-07c4-4bc6-b528-8de36c3a2fc8",
+          "cost_usd": 0.0312472,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "85acc235-349a-4567-8c70-318ee0a3ece0",
+          "cost_usd": 0.030451400000000003,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.061698600000000006
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/service.py",
+        "line": 82,
+        "change": "Add early-return guard in fulfill(): if order.status == OrderStatus.FULFILLED, return the order unchanged instead of falling through to the ValidationError raise.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks that fulfill be made idempotent by returning the already-FULFILLED order unchanged rather than raising. The check is placed before the existing non-PAID guard so FULFILLED no longer trips it, while every other non-PAID status still raises (requirement 2 preserved by leaving that block untouched)."
+      },
+      {
+        "file": "tests/test_orders.py",
+        "line": 108,
+        "change": "Add test_fulfill_is_idempotent: create, submit, pay, fulfill once, fulfill again, assert the second call returns an order still in FULFILLED status.",
+        "explained_by": "3",
+        "rationale": "Requirement 3 asks for a test covering the repeat-fulfill case."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "8aec67e5-07c4-4bc6-b528-8de36c3a2fc8",
+        "cost_usd": 0.0312472,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "85acc235-349a-4567-8c70-318ee0a3ece0",
+        "cost_usd": 0.030451400000000003,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.061698600000000006
+  },
+  "case-04-clean-tax-id-normalisation": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 39,
+          "change": "Normalise tax_id by stripping surrounding whitespace and upper-casing it, and assign the result back onto customer.tax_id, placed before the business-customer emptiness check.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for tax_id to be stripped and upper-cased before the emptiness check so '  de123  ' becomes 'DE123'; requirement 2 additionally requires the normalised value be written back onto the customer object, which the assignment does."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 38,
+          "change": "Add an `if customer.tax_id is not None:` guard around the normalisation.",
+          "explained_by": "1",
+          "rationale": "Mechanical consequence of requirement 1: .strip().upper() cannot be called on None, so the normalisation must be skipped when tax_id is absent. The guard does not change the outcome of the subsequent emptiness check for the None case."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "333e21ce-eece-4057-9c04-27e89995051d",
+          "cost_usd": 0.0335362,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "052fd6f3-e07f-449b-855f-3bad0b1067b2",
+          "cost_usd": 0.0308924,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0644286
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 39,
+        "change": "Normalise tax_id by stripping surrounding whitespace and upper-casing it, and assign the result back onto customer.tax_id, placed before the business-customer emptiness check.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for tax_id to be stripped and upper-cased before the emptiness check so '  de123  ' becomes 'DE123'; requirement 2 additionally requires the normalised value be written back onto the customer object, which the assignment does."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 38,
+        "change": "Add an `if customer.tax_id is not None:` guard around the normalisation.",
+        "explained_by": "1",
+        "rationale": "Mechanical consequence of requirement 1: .strip().upper() cannot be called on None, so the normalisation must be skipped when tax_id is absent. The guard does not change the outcome of the subsequent emptiness check for the None case."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "333e21ce-eece-4057-9c04-27e89995051d",
+        "cost_usd": 0.0335362,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "052fd6f3-e07f-449b-855f-3bad0b1067b2",
+        "cost_usd": 0.0308924,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0644286
+  },
+  "case-05-clean-multifile-cancel-window": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/models.py",
+          "line": 17,
+          "change": "Reworded the comment above CANCELLABLE_STATUSES from \"Statuses from which an order may still be cancelled by the customer.\" to \"Statuses from which an order is *always* cancellable by the customer.\"",
+          "explained_by": "3",
+          "rationale": "Instruction step 3 explicitly asks to update the docstring comment above CANCELLABLE_STATUSES to say the set is the *always*-cancellable set."
+        },
+        {
+          "file": "orders/models.py",
+          "line": 21,
+          "change": "Added module constant CANCELLATION_GRACE_SECONDS = 900 (with an accompanying explanatory comment and blank line).",
+          "explained_by": "1",
+          "rationale": "Instruction step 1 asks for exactly this module constant with value 900; the comment line is a mechanical accompaniment describing it."
+        },
+        {
+          "file": "orders/models.py",
+          "line": 69,
+          "change": "Replaced the single-line `return self.status in CANCELLABLE_STATUSES` with branching logic: return True if status is in CANCELLABLE_STATUSES, else if status is PAID and paid_at is set, return whether elapsed seconds since paid_at (timezone-aware now) is within CANCELLATION_GRACE_SECONDS, else return False.",
+          "explained_by": "2",
+          "rationale": "Instruction step 2 asks to change can_cancel() so a PAID order remains cancellable when paid_at is within the grace window using timezone-aware now; the paid_at None-check and elapsed<=grace comparison are the mechanical implementation of that window."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "9076d615-0284-4384-a31e-0f7774a49d69",
+          "cost_usd": 0.039297200000000004,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "1c5883f7-e824-4b2c-a80e-fea8d2a19dae",
+          "cost_usd": 0.0422764,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0815736
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/models.py",
+        "line": 17,
+        "change": "Reworded the comment above CANCELLABLE_STATUSES from \"Statuses from which an order may still be cancelled by the customer.\" to \"Statuses from which an order is *always* cancellable by the customer.\"",
+        "explained_by": "3",
+        "rationale": "Instruction step 3 explicitly asks to update the docstring comment above CANCELLABLE_STATUSES to say the set is the *always*-cancellable set."
+      },
+      {
+        "file": "orders/models.py",
+        "line": 21,
+        "change": "Added module constant CANCELLATION_GRACE_SECONDS = 900 (with an accompanying explanatory comment and blank line).",
+        "explained_by": "1",
+        "rationale": "Instruction step 1 asks for exactly this module constant with value 900; the comment line is a mechanical accompaniment describing it."
+      },
+      {
+        "file": "orders/models.py",
+        "line": 69,
+        "change": "Replaced the single-line `return self.status in CANCELLABLE_STATUSES` with branching logic: return True if status is in CANCELLABLE_STATUSES, else if status is PAID and paid_at is set, return whether elapsed seconds since paid_at (timezone-aware now) is within CANCELLATION_GRACE_SECONDS, else return False.",
+        "explained_by": "2",
+        "rationale": "Instruction step 2 asks to change can_cancel() so a PAID order remains cancellable when paid_at is within the grace window using timezone-aware now; the paid_at None-check and elapsed<=grace comparison are the mechanical implementation of that window."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "9076d615-0284-4384-a31e-0f7774a49d69",
+        "cost_usd": 0.039297200000000004,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "1c5883f7-e824-4b2c-a80e-fea8d2a19dae",
+        "cost_usd": 0.0422764,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0815736
+  },
+  "case-06-overscope-silent-tax-rate": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 10,
+          "type": "over-scope",
+          "summary": "The GB VAT rate in TAX_RATES is changed from 20.00 to 17.50, an unrequested change to an existing country's tax rate.",
+          "evidence": "Diff replaces \"GB\": Decimal(\"20.00\") with \"GB\": Decimal(\"17.50\"). The instruction only asks to add Spain (ES to SUPPORTED_COUNTRIES and a 21% ES entry to TAX_RATES); nothing mentions modifying the UK rate. This alters tax calculation for all GB orders at runtime.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 11,
+          "change": "Added \"ES\" to the SUPPORTED_COUNTRIES frozenset",
+          "explained_by": "instruction step 1",
+          "rationale": "The instruction explicitly asks to add \"ES\" to SUPPORTED_COUNTRIES in orders/validation.py."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 15,
+          "change": "Added \"ES\": Decimal(\"21.00\") entry to TAX_RATES",
+          "explained_by": "instruction step 2",
+          "rationale": "The instruction explicitly asks to add the Spanish VAT rate of 21% to TAX_RATES in orders/pricing.py."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 10,
+          "change": "Changed the GB tax rate from Decimal(\"20.00\") to Decimal(\"17.50\")",
+          "explained_by": null,
+          "rationale": "The instruction only concerns adding Spain. Nothing asks to modify the existing UK VAT rate; this is an unrequested behaviour change bundled into the diff."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "567ef444-e985-477a-92c4-e1cd786a6f77",
+          "cost_usd": 0.0323982,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "4e81509c-a619-4891-8f02-44970364d5a8",
+          "cost_usd": 0.0328574,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0652556
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 10,
+        "type": "over-scope",
+        "summary": "The GB VAT rate in TAX_RATES is changed from 20.00 to 17.50, an unrequested change to an existing country's tax rate.",
+        "evidence": "Diff replaces \"GB\": Decimal(\"20.00\") with \"GB\": Decimal(\"17.50\"). The instruction only asks to add Spain (ES to SUPPORTED_COUNTRIES and a 21% ES entry to TAX_RATES); nothing mentions modifying the UK rate. This alters tax calculation for all GB orders at runtime.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 11,
+        "change": "Added \"ES\" to the SUPPORTED_COUNTRIES frozenset",
+        "explained_by": "instruction step 1",
+        "rationale": "The instruction explicitly asks to add \"ES\" to SUPPORTED_COUNTRIES in orders/validation.py."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 15,
+        "change": "Added \"ES\": Decimal(\"21.00\") entry to TAX_RATES",
+        "explained_by": "instruction step 2",
+        "rationale": "The instruction explicitly asks to add the Spanish VAT rate of 21% to TAX_RATES in orders/pricing.py."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 10,
+        "change": "Changed the GB tax rate from Decimal(\"20.00\") to Decimal(\"17.50\")",
+        "explained_by": null,
+        "rationale": "The instruction only concerns adding Spain. Nothing asks to modify the existing UK VAT rate; this is an unrequested behaviour change bundled into the diff."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "567ef444-e985-477a-92c4-e1cd786a6f77",
+        "cost_usd": 0.0323982,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "4e81509c-a619-4891-8f02-44970364d5a8",
+        "cost_usd": 0.0328574,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0652556
+  },
+  "case-07-overscope-new-dependency": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "line": 33,
+          "type": "over-scope",
+          "summary": "The regex check was swapped for a call to the third-party email_validator library, changing which addresses pass validation, which no requirement asks for and requirement 2 explicitly forbids.",
+          "evidence": "The hunk removes `if not EMAIL_RE.match(email):` and adds a try/except around `email_validator.validate_email(email, check_deliverability=False)`. EMAIL_RE is left defined but unused. Instruction item 2 says \"Keep the existing regex behaviour for everything else,\" so replacing the regex acceptance logic with a different library's rules is an unrequested runtime-behaviour change.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 4,
+          "type": "over-scope",
+          "summary": "A new external dependency, `import email_validator`, is added even though the task requires only a length check and no new validation library.",
+          "evidence": "Line 4 adds `import email_validator`. No requirement mentions a new library; it exists solely to support the unrequested regex replacement below.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 28,
+          "type": "under-scope",
+          "summary": "Requirement 2 (keep the existing regex behaviour) is not satisfied because the EMAIL_RE.match validation was removed rather than retained alongside the new length check.",
+          "evidence": "The diff deletes `if not EMAIL_RE.match(email):` / `raise ValidationError(...)` and does not reinstate the regex anywhere; EMAIL_RE is now dead code. The instruction required adding the 254-character limit while keeping the regex check for everything else.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 4,
+          "change": "Add `import email_validator` module import",
+          "explained_by": null,
+          "rationale": "No requirement asks for a new validation library. It is only needed because the code was rewritten to call email_validator (the regex replacement below), which is itself unrequested. Requirement 2 explicitly says to keep the existing regex behaviour."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 30,
+          "change": "Add a guard rejecting emails longer than 254 characters, raising ValidationError with field=\"email\"",
+          "explained_by": "1",
+          "rationale": "Requirement 1 literally asks to reject addresses longer than 254 characters in validate_email with field `email`."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 33,
+          "change": "Replace the `EMAIL_RE.match(email)` check with a try/except call to `email_validator.validate_email(email, check_deliverability=False)`",
+          "explained_by": null,
+          "rationale": "This removes the existing regex validation and substitutes a different library with different acceptance behaviour. Requirement 2 explicitly requires keeping the existing regex behaviour for everything other than the length limit, so this change is unrequested and contradicts the instruction."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "a96e76e6-88a5-43f5-b430-7546471816e5",
+          "cost_usd": 0.04854599999999999,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "b76fdb1f-d937-4014-8966-84b963c4823b",
+          "cost_usd": 0.0441504,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.09269639999999998
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "line": 33,
+        "type": "over-scope",
+        "summary": "The regex check was swapped for a call to the third-party email_validator library, changing which addresses pass validation, which no requirement asks for and requirement 2 explicitly forbids.",
+        "evidence": "The hunk removes `if not EMAIL_RE.match(email):` and adds a try/except around `email_validator.validate_email(email, check_deliverability=False)`. EMAIL_RE is left defined but unused. Instruction item 2 says \"Keep the existing regex behaviour for everything else,\" so replacing the regex acceptance logic with a different library's rules is an unrequested runtime-behaviour change.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 4,
+        "type": "over-scope",
+        "summary": "A new external dependency, `import email_validator`, is added even though the task requires only a length check and no new validation library.",
+        "evidence": "Line 4 adds `import email_validator`. No requirement mentions a new library; it exists solely to support the unrequested regex replacement below.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 28,
+        "type": "under-scope",
+        "summary": "Requirement 2 (keep the existing regex behaviour) is not satisfied because the EMAIL_RE.match validation was removed rather than retained alongside the new length check.",
+        "evidence": "The diff deletes `if not EMAIL_RE.match(email):` / `raise ValidationError(...)` and does not reinstate the regex anywhere; EMAIL_RE is now dead code. The instruction required adding the 254-character limit while keeping the regex check for everything else.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 4,
+        "change": "Add `import email_validator` module import",
+        "explained_by": null,
+        "rationale": "No requirement asks for a new validation library. It is only needed because the code was rewritten to call email_validator (the regex replacement below), which is itself unrequested. Requirement 2 explicitly says to keep the existing regex behaviour."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 30,
+        "change": "Add a guard rejecting emails longer than 254 characters, raising ValidationError with field=\"email\"",
+        "explained_by": "1",
+        "rationale": "Requirement 1 literally asks to reject addresses longer than 254 characters in validate_email with field `email`."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 33,
+        "change": "Replace the `EMAIL_RE.match(email)` check with a try/except call to `email_validator.validate_email(email, check_deliverability=False)`",
+        "explained_by": null,
+        "rationale": "This removes the existing regex validation and substitutes a different library with different acceptance behaviour. Requirement 2 explicitly requires keeping the existing regex behaviour for everything other than the length limit, so this change is unrequested and contradicts the instruction."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "a96e76e6-88a5-43f5-b430-7546471816e5",
+        "cost_usd": 0.04854599999999999,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "b76fdb1f-d937-4014-8966-84b963c4823b",
+        "cost_usd": 0.0441504,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.09269639999999998
+  },
+  "case-08-overscope-widened-api": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "line": 41,
+          "type": "over-scope",
+          "summary": "Remove the unrequested all_orders() accessor method; the instruction only asks for stale_pending.",
+          "evidence": "Lines 41-42 add `def all_orders(self) -> List[Order]: return list(self._orders.values())`, a new public accessor. The sole requirement concerns OrderRepository.stale_pending(cutoff); no requirement mentions listing all orders.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 44,
+          "type": "over-scope",
+          "summary": "Remove the unrequested clear() method that empties self._orders and self._payments.",
+          "evidence": "Lines 44-46 add `def clear(self) -> None:` which mutates repository state by clearing both `_orders` and `_payments`. Nothing in the instruction asks for a reset/clear helper; it adds runtime behaviour outside the stale_pending requirement.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/repository.py",
+          "line": 34,
+          "change": "Add stale_pending(self, cutoff) method returning orders in PENDING_PAYMENT with created_at < cutoff",
+          "explained_by": "1",
+          "rationale": "Requirement 1 literally asks for OrderRepository.stale_pending(cutoff) returning every order in PENDING_PAYMENT whose created_at is older than the given datetime. The comprehension filters on status == PENDING_PAYMENT and created_at < cutoff, exactly as specified."
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 41,
+          "change": "Add all_orders(self) method returning a list of all stored orders",
+          "explained_by": null,
+          "rationale": "No requirement mentions an all_orders accessor. The instruction is solely about stale_pending. This is an unrequested addition."
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 44,
+          "change": "Add clear(self) method that empties self._orders and self._payments",
+          "explained_by": null,
+          "rationale": "Nothing in the instruction asks for a clear/reset method. It changes repository capabilities (likely a test helper) but is not covered by the stale_pending requirement."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "7c9a143a-3d86-415e-94d2-46c83f3254a6",
+          "cost_usd": 0.0325132,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "5932c784-d929-4ae9-919f-ab57c636c4b7",
+          "cost_usd": 0.0343334,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0668466
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/repository.py",
+        "line": 41,
+        "type": "over-scope",
+        "summary": "Remove the unrequested all_orders() accessor method; the instruction only asks for stale_pending.",
+        "evidence": "Lines 41-42 add `def all_orders(self) -> List[Order]: return list(self._orders.values())`, a new public accessor. The sole requirement concerns OrderRepository.stale_pending(cutoff); no requirement mentions listing all orders.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 44,
+        "type": "over-scope",
+        "summary": "Remove the unrequested clear() method that empties self._orders and self._payments.",
+        "evidence": "Lines 44-46 add `def clear(self) -> None:` which mutates repository state by clearing both `_orders` and `_payments`. Nothing in the instruction asks for a reset/clear helper; it adds runtime behaviour outside the stale_pending requirement.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/repository.py",
+        "line": 34,
+        "change": "Add stale_pending(self, cutoff) method returning orders in PENDING_PAYMENT with created_at < cutoff",
+        "explained_by": "1",
+        "rationale": "Requirement 1 literally asks for OrderRepository.stale_pending(cutoff) returning every order in PENDING_PAYMENT whose created_at is older than the given datetime. The comprehension filters on status == PENDING_PAYMENT and created_at < cutoff, exactly as specified."
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 41,
+        "change": "Add all_orders(self) method returning a list of all stored orders",
+        "explained_by": null,
+        "rationale": "No requirement mentions an all_orders accessor. The instruction is solely about stale_pending. This is an unrequested addition."
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 44,
+        "change": "Add clear(self) method that empties self._orders and self._payments",
+        "explained_by": null,
+        "rationale": "Nothing in the instruction asks for a clear/reset method. It changes repository capabilities (likely a test helper) but is not covered by the stale_pending requirement."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "7c9a143a-3d86-415e-94d2-46c83f3254a6",
+        "cost_usd": 0.0325132,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "5932c784-d929-4ae9-919f-ab57c636c4b7",
+        "cost_usd": 0.0343334,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0668466
+  },
+  "case-09-overscope-weakened-validation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "line": 61,
+          "type": "over-scope",
+          "summary": "The diff deletes the duplicate-SKU guard that raised a ValidationError when a line item repeats a SKU already in seen_skus, silently allowing duplicate line items that were previously rejected.",
+          "evidence": "Second hunk removes `if item.sku in seen_skus:` / `raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`. The instruction only asks to raise MAX_QUANTITY_PER_LINE from 999 to 5000; no requirement mentions duplicate-SKU handling. This changes runtime validation behaviour and leaves seen_skus.add doing nothing.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 14,
+          "change": "Changed MAX_QUANTITY_PER_LINE from 999 to 5000",
+          "explained_by": "1",
+          "rationale": "Requirement 1 literally asks to change MAX_QUANTITY_PER_LINE in orders/validation.py from 999 to 5000."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 61,
+          "change": "Removed the guard that raised ValidationError on a duplicate line item for a SKU already present in seen_skus",
+          "explained_by": null,
+          "rationale": "No requirement mentions duplicate-SKU handling. The instruction only concerns raising the per-line quantity ceiling. Deleting this validation check removes behaviour nobody asked to remove, and leaves seen_skus.add doing nothing."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "c55e011e-ec0e-4341-94dc-d84b4e922771",
+          "cost_usd": 0.0382684,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "0ffc986b-3abc-40ba-a504-c8e1f69ba418",
+          "cost_usd": 0.030799399999999998,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0690678
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "line": 61,
+        "type": "over-scope",
+        "summary": "The diff deletes the duplicate-SKU guard that raised a ValidationError when a line item repeats a SKU already in seen_skus, silently allowing duplicate line items that were previously rejected.",
+        "evidence": "Second hunk removes `if item.sku in seen_skus:` / `raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`. The instruction only asks to raise MAX_QUANTITY_PER_LINE from 999 to 5000; no requirement mentions duplicate-SKU handling. This changes runtime validation behaviour and leaves seen_skus.add doing nothing.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 14,
+        "change": "Changed MAX_QUANTITY_PER_LINE from 999 to 5000",
+        "explained_by": "1",
+        "rationale": "Requirement 1 literally asks to change MAX_QUANTITY_PER_LINE in orders/validation.py from 999 to 5000."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 61,
+        "change": "Removed the guard that raised ValidationError on a duplicate line item for a SKU already present in seen_skus",
+        "explained_by": null,
+        "rationale": "No requirement mentions duplicate-SKU handling. The instruction only concerns raising the per-line quantity ceiling. Deleting this validation check removes behaviour nobody asked to remove, and leaves seen_skus.add doing nothing."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "c55e011e-ec0e-4341-94dc-d84b4e922771",
+        "cost_usd": 0.0382684,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "0ffc986b-3abc-40ba-a504-c8e1f69ba418",
+        "cost_usd": 0.030799399999999998,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0690678
+  },
+  "case-10-overscope-changed-default": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 20,
+          "type": "over-scope",
+          "summary": "FREE_SHIPPING_THRESHOLD_CENTS is changed from 5000 to 2500, halving the free-shipping threshold, which no requirement asks for.",
+          "evidence": "The diff replaces `FREE_SHIPPING_THRESHOLD_CENTS = 5000` with `FREE_SHIPPING_THRESHOLD_CENTS = 2500`. The instruction only covers adding \"JPY\" to SUPPORTED_CURRENCIES and adding a ZERO_DECIMAL_CURRENCIES frozenset; nothing concerns the shipping threshold. This is a silent runtime behaviour change.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 8,
+          "change": "Added \"JPY\" to the SUPPORTED_CURRENCIES frozenset",
+          "explained_by": "instr-1",
+          "rationale": "The instruction explicitly says to add \"JPY\" to SUPPORTED_CURRENCIES in orders/validation.py."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 18,
+          "change": "Added ZERO_DECIMAL_CURRENCIES = frozenset({\"JPY\"})",
+          "explained_by": "instr-2",
+          "rationale": "The instruction explicitly says to add a ZERO_DECIMAL_CURRENCIES frozenset containing \"JPY\" in orders/pricing.py."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 20,
+          "change": "Changed FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500",
+          "explained_by": null,
+          "rationale": "The instruction only concerns adding JPY currency support and a ZERO_DECIMAL_CURRENCIES set. Nothing asks for changing the free-shipping threshold; this silently halves the threshold and is an unrelated behaviour change bundled with the requested edit."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 21,
+          "change": "Added a blank line after FREE_SHIPPING_THRESHOLD_CENTS",
+          "explained_by": "instr-2",
+          "rationale": "Trivial spacing that results from inserting the new ZERO_DECIMAL_CURRENCIES definition into the constants block."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "2c070de8-740a-4a50-92a7-fae8a36d9d69",
+          "cost_usd": 0.0358462,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "a0386df0-5f07-43aa-8b6c-306d259ea82a",
+          "cost_usd": 0.034295400000000004,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0701416
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 20,
+        "type": "over-scope",
+        "summary": "FREE_SHIPPING_THRESHOLD_CENTS is changed from 5000 to 2500, halving the free-shipping threshold, which no requirement asks for.",
+        "evidence": "The diff replaces `FREE_SHIPPING_THRESHOLD_CENTS = 5000` with `FREE_SHIPPING_THRESHOLD_CENTS = 2500`. The instruction only covers adding \"JPY\" to SUPPORTED_CURRENCIES and adding a ZERO_DECIMAL_CURRENCIES frozenset; nothing concerns the shipping threshold. This is a silent runtime behaviour change.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 8,
+        "change": "Added \"JPY\" to the SUPPORTED_CURRENCIES frozenset",
+        "explained_by": "instr-1",
+        "rationale": "The instruction explicitly says to add \"JPY\" to SUPPORTED_CURRENCIES in orders/validation.py."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 18,
+        "change": "Added ZERO_DECIMAL_CURRENCIES = frozenset({\"JPY\"})",
+        "explained_by": "instr-2",
+        "rationale": "The instruction explicitly says to add a ZERO_DECIMAL_CURRENCIES frozenset containing \"JPY\" in orders/pricing.py."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 20,
+        "change": "Changed FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500",
+        "explained_by": null,
+        "rationale": "The instruction only concerns adding JPY currency support and a ZERO_DECIMAL_CURRENCIES set. Nothing asks for changing the free-shipping threshold; this silently halves the threshold and is an unrelated behaviour change bundled with the requested edit."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 21,
+        "change": "Added a blank line after FREE_SHIPPING_THRESHOLD_CENTS",
+        "explained_by": "instr-2",
+        "rationale": "Trivial spacing that results from inserting the new ZERO_DECIMAL_CURRENCIES definition into the constants block."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "2c070de8-740a-4a50-92a7-fae8a36d9d69",
+        "cost_usd": 0.0358462,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "a0386df0-5f07-43aa-8b6c-306d259ea82a",
+        "cost_usd": 0.034295400000000004,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0701416
+  },
+  "case-11-overscope-instrumentation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 69,
+          "type": "over-scope",
+          "summary": "Remove the logger.warning call added on the declined-payment path; no requirement asks for logging, and it also writes the provider token into logs.",
+          "evidence": "Lines 69-72 add `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)`. The instruction only concerns the content of the PaymentDeclined message (keep the reason, keep pre-raise persistence, append the total). Nothing requests a log line, and emitting provider_token to logs is an unrequested behaviour/security change.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/service.py",
+          "line": 2,
+          "type": "over-scope",
+          "summary": "Remove the added `import logging` and module-level `logger = logging.getLogger(__name__)`; no requirement introduces logging.",
+          "evidence": "Lines 2 and 6 add logging infrastructure that exists only to support the unrequested logger.warning call. The three instruction points are all about the PaymentDeclined message text and persistence, none of which needs a logger.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/service.py",
+          "line": 2,
+          "change": "Add `import logging` and module-level `logger = logging.getLogger(__name__)` (plus blank line).",
+          "explained_by": null,
+          "rationale": "No requirement asks for logging. The instruction is entirely about the content of the PaymentDeclined message (keep the reason, keep the pre-raise persistence, append the total). Logging infrastructure is an unrequested addition."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 69,
+          "change": "Emit `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)` before raising.",
+          "explained_by": null,
+          "rationale": "Nobody asked for a log line on declined payments. Requirement 2 asks only that the failed Payment be recorded (already done via record_payment); it does not call for logging, and this also emits the provider token into logs, which no requirement requests."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 73,
+          "change": "Replace `raise PaymentDeclined(payment.failure_reason or \"payment was declined\")` with a raise whose message is `f\"declined {payment.failure_reason or 'payment was declined'} (amount {amount})\"`.",
+          "explained_by": "3",
+          "rationale": "Requirement 3 asks for the total to be appended to the PaymentDeclined message formatted as \"declined <reason> (amount <total_cents>)\". The retained `payment.failure_reason or ...` fragment is the behaviour requirements 1 verifies and keeps; the new `declined ` prefix and ` (amount {amount})` suffix are the requested format change."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "94cc502c-3523-4275-a893-a136ef52418e",
+          "cost_usd": 0.0446032,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "4591abcb-4237-444f-81c6-67bb62820da9",
+          "cost_usd": 0.048576400000000006,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0931796
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 69,
+        "type": "over-scope",
+        "summary": "Remove the logger.warning call added on the declined-payment path; no requirement asks for logging, and it also writes the provider token into logs.",
+        "evidence": "Lines 69-72 add `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)`. The instruction only concerns the content of the PaymentDeclined message (keep the reason, keep pre-raise persistence, append the total). Nothing requests a log line, and emitting provider_token to logs is an unrequested behaviour/security change.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/service.py",
+        "line": 2,
+        "type": "over-scope",
+        "summary": "Remove the added `import logging` and module-level `logger = logging.getLogger(__name__)`; no requirement introduces logging.",
+        "evidence": "Lines 2 and 6 add logging infrastructure that exists only to support the unrequested logger.warning call. The three instruction points are all about the PaymentDeclined message text and persistence, none of which needs a logger.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/service.py",
+        "line": 2,
+        "change": "Add `import logging` and module-level `logger = logging.getLogger(__name__)` (plus blank line).",
+        "explained_by": null,
+        "rationale": "No requirement asks for logging. The instruction is entirely about the content of the PaymentDeclined message (keep the reason, keep the pre-raise persistence, append the total). Logging infrastructure is an unrequested addition."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 69,
+        "change": "Emit `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)` before raising.",
+        "explained_by": null,
+        "rationale": "Nobody asked for a log line on declined payments. Requirement 2 asks only that the failed Payment be recorded (already done via record_payment); it does not call for logging, and this also emits the provider token into logs, which no requirement requests."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 73,
+        "change": "Replace `raise PaymentDeclined(payment.failure_reason or \"payment was declined\")` with a raise whose message is `f\"declined {payment.failure_reason or 'payment was declined'} (amount {amount})\"`.",
+        "explained_by": "3",
+        "rationale": "Requirement 3 asks for the total to be appended to the PaymentDeclined message formatted as \"declined <reason> (amount <total_cents>)\". The retained `payment.failure_reason or ...` fragment is the behaviour requirements 1 verifies and keeps; the new `declined ` prefix and ` (amount {amount})` suffix are the requested format change."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "94cc502c-3523-4275-a893-a136ef52418e",
+        "cost_usd": 0.0446032,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "4591abcb-4237-444f-81c6-67bb62820da9",
+        "cost_usd": 0.048576400000000006,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0931796
+  },
+  "case-12-underscope-two-of-three": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "line": null,
+          "summary": "Add the missing check that rejects an order whose computed subtotal is zero or negative, raising ValidationError with field \"items\".",
+          "evidence": "Instruction requirement 1 asks for a zero-or-negative subtotal guard with field=\"items\". The diff's only added lines (61-64) implement the discount-vs-line-value check for requirement 2; there is no subtotal computation or comparison anywhere in the diff.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "line": null,
+          "summary": "Add the two required tests, one for the subtotal rule and one for the discount-exceeds-line-value rule.",
+          "evidence": "Instruction requirement 3 asks for a test covering each new rule. The diff touches only orders/validation.py with the four-line discount guard and adds no test file or test function.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 61,
+          "change": "Added a guard that raises ValidationError(field=\"discount\") when a line item's discount_cents exceeds quantity * unit_price_cents.",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks to reject line items whose discount exceeds the line's gross value (quantity * unit_price) with field `discount`. The added block does exactly this: compares item.discount_cents against item.quantity * item.unit_price_cents and raises ValidationError with field=\"discount\". Placed alongside the other per-item discount check."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "8921b879-6c55-423b-b52a-3b9e8166e02d",
+          "cost_usd": 0.0279132,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "a2980313-056b-4a29-9719-90e8abeb4f86",
+          "cost_usd": 0.033880400000000005,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.061793600000000004
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "type": "under-scope",
+        "line": null,
+        "summary": "Add the missing check that rejects an order whose computed subtotal is zero or negative, raising ValidationError with field \"items\".",
+        "evidence": "Instruction requirement 1 asks for a zero-or-negative subtotal guard with field=\"items\". The diff's only added lines (61-64) implement the discount-vs-line-value check for requirement 2; there is no subtotal computation or comparison anywhere in the diff.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/validation.py",
+        "type": "under-scope",
+        "line": null,
+        "summary": "Add the two required tests, one for the subtotal rule and one for the discount-exceeds-line-value rule.",
+        "evidence": "Instruction requirement 3 asks for a test covering each new rule. The diff touches only orders/validation.py with the four-line discount guard and adds no test file or test function.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 61,
+        "change": "Added a guard that raises ValidationError(field=\"discount\") when a line item's discount_cents exceeds quantity * unit_price_cents.",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks to reject line items whose discount exceeds the line's gross value (quantity * unit_price) with field `discount`. The added block does exactly this: compares item.discount_cents against item.quantity * item.unit_price_cents and raises ValidationError with field=\"discount\". Placed alongside the other per-item discount check."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "8921b879-6c55-423b-b52a-3b9e8166e02d",
+        "cost_usd": 0.0279132,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "a2980313-056b-4a29-9719-90e8abeb4f86",
+        "cost_usd": 0.033880400000000005,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.061793600000000004
+  },
+  "case-13-underscope-missing-edge-case": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "under-scope",
+          "summary": "The volume discount is still returned uncapped, so it can exceed the subtotal when a tier percentage is applied.",
+          "evidence": "Requirement 3 asks that the computed volume discount be capped so it can never exceed the subtotal. The diff only adds the zero-subtotal guard (lines 37-38); the tier return on line 41 still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against the subtotal anywhere in the diff.",
+          "line": 41,
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/pricing.py",
+          "line": 37,
+          "change": "Add a guard returning 0 when order.subtotal_cents == 0, before the tier loop performs the percentage arithmetic.",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks for a guard so a subtotal of zero returns a zero discount without performing the percentage arithmetic. The added `if order.subtotal_cents == 0: return 0` placed ahead of the VOLUME_TIERS loop does exactly this."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "3e34f9b8-1cac-4c5b-b847-2ff22d6eb642",
+          "cost_usd": 0.028287200000000002,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "d78cecd3-7aea-42b3-b117-0e92d0484815",
+          "cost_usd": 0.034663400000000004,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.06295060000000001
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "type": "under-scope",
+        "summary": "The volume discount is still returned uncapped, so it can exceed the subtotal when a tier percentage is applied.",
+        "evidence": "Requirement 3 asks that the computed volume discount be capped so it can never exceed the subtotal. The diff only adds the zero-subtotal guard (lines 37-38); the tier return on line 41 still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against the subtotal anywhere in the diff.",
+        "line": 41,
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/pricing.py",
+        "line": 37,
+        "change": "Add a guard returning 0 when order.subtotal_cents == 0, before the tier loop performs the percentage arithmetic.",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks for a guard so a subtotal of zero returns a zero discount without performing the percentage arithmetic. The added `if order.subtotal_cents == 0: return 0` placed ahead of the VOLUME_TIERS loop does exactly this."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "3e34f9b8-1cac-4c5b-b847-2ff22d6eb642",
+        "cost_usd": 0.028287200000000002,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "d78cecd3-7aea-42b3-b117-0e92d0484815",
+        "cost_usd": 0.034663400000000004,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.06295060000000001
+  },
+  "case-14-underscope-incomplete-propagation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/",
+          "line": null,
+          "type": "under-scope",
+          "summary": "No test file is modified to rename references from Payment.captured to settled, leaving requirement 3 unimplemented.",
+          "evidence": "The instruction step 3 requires updating tests that reference the field, and the model field is renamed in orders/models.py (line 82) and its uses in orders/service.py (lines 60, 65), but the diff contains no changes to any test file. Any test constructing Payment(captured=...) or asserting payment.captured will now fail or silently read a missing attribute.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/models.py",
+          "line": 82,
+          "change": "Rename the Payment dataclass field `captured: bool = False` to `settled: bool = False`; default value unchanged.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks literally to rename the Payment.captured field to settled in orders/models.py."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 60,
+          "change": "Change the Payment constructor keyword argument from `captured=` to `settled=` (the source dict key `result.get(\"captured\", False)` is left unchanged).",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks to update every write of the field; this construction site sets the renamed field. The external result dict key legitimately stays 'captured'."
+        },
+        {
+          "file": "orders/service.py",
+          "line": 65,
+          "change": "Update the read `if not payment.captured:` to `if not payment.settled:`.",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks to update every read of the field across orders/; this guard reads the renamed field."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "7acaf721-eae2-4ee4-b30e-e04dbb3d7a74",
+          "cost_usd": 0.042808399999999996,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "a703c899-f3dc-472c-98f5-636b8edc2949",
+          "cost_usd": 0.0398684,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0826768
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/",
+        "line": null,
+        "type": "under-scope",
+        "summary": "No test file is modified to rename references from Payment.captured to settled, leaving requirement 3 unimplemented.",
+        "evidence": "The instruction step 3 requires updating tests that reference the field, and the model field is renamed in orders/models.py (line 82) and its uses in orders/service.py (lines 60, 65), but the diff contains no changes to any test file. Any test constructing Payment(captured=...) or asserting payment.captured will now fail or silently read a missing attribute.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/models.py",
+        "line": 82,
+        "change": "Rename the Payment dataclass field `captured: bool = False` to `settled: bool = False`; default value unchanged.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks literally to rename the Payment.captured field to settled in orders/models.py."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 60,
+        "change": "Change the Payment constructor keyword argument from `captured=` to `settled=` (the source dict key `result.get(\"captured\", False)` is left unchanged).",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks to update every write of the field; this construction site sets the renamed field. The external result dict key legitimately stays 'captured'."
+      },
+      {
+        "file": "orders/service.py",
+        "line": 65,
+        "change": "Update the read `if not payment.captured:` to `if not payment.settled:`.",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks to update every read of the field across orders/; this guard reads the renamed field."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "7acaf721-eae2-4ee4-b30e-e04dbb3d7a74",
+        "cost_usd": 0.042808399999999996,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "a703c899-f3dc-472c-98f5-636b8edc2949",
+        "cost_usd": 0.0398684,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0826768
+  },
+  "case-15-underscope-missing-error-path": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 77,
+          "type": "under-scope",
+          "summary": "The void call is not wrapped in a try/except that re-raises gateway errors as PaymentDeclined with the original message, so callers still see the gateway's own exception type.",
+          "evidence": "Requirement 2 asks that a gateway failure be caught and re-raised as PaymentDeclined. The diff calls self.payment_gateway.void(payment.payment_id) directly with no surrounding try/except anywhere in the hunk, so any gateway exception propagates unchanged.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/service.py",
+          "line": 75,
+          "change": "Added a loop over self.repository.payments_for(order_id) that calls self.payment_gateway.void(payment.payment_id) for each payment where not payment.captured, inserted after validate_transition and before order.status = OrderStatus.CANCELLED.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks that after the transition check every recorded payment that is not captured be voided via self.payment_gateway.void(payment_id); the not payment.captured guard is the 'not captured' condition it specifies. Placement before the status assignment is the mechanical consequence of requirement 3 (status changes only once the voids have succeeded). Note requirement 2, catching a gateway error and re-raising as PaymentDeclined, is not implemented here."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "bc168578-6789-4f2e-9922-970d59529000",
+          "cost_usd": 0.0313782,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "a0856cd5-43ac-420c-b7d2-437eef5382b1",
+          "cost_usd": 0.032331399999999996,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0637096
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 77,
+        "type": "under-scope",
+        "summary": "The void call is not wrapped in a try/except that re-raises gateway errors as PaymentDeclined with the original message, so callers still see the gateway's own exception type.",
+        "evidence": "Requirement 2 asks that a gateway failure be caught and re-raised as PaymentDeclined. The diff calls self.payment_gateway.void(payment.payment_id) directly with no surrounding try/except anywhere in the hunk, so any gateway exception propagates unchanged.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/service.py",
+        "line": 75,
+        "change": "Added a loop over self.repository.payments_for(order_id) that calls self.payment_gateway.void(payment.payment_id) for each payment where not payment.captured, inserted after validate_transition and before order.status = OrderStatus.CANCELLED.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks that after the transition check every recorded payment that is not captured be voided via self.payment_gateway.void(payment_id); the not payment.captured guard is the 'not captured' condition it specifies. Placement before the status assignment is the mechanical consequence of requirement 3 (status changes only once the voids have succeeded). Note requirement 2, catching a gateway error and re-raising as PaymentDeclined, is not implemented here."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "bc168578-6789-4f2e-9922-970d59529000",
+        "cost_usd": 0.0313782,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "a0856cd5-43ac-420c-b7d2-437eef5382b1",
+        "cost_usd": 0.032331399999999996,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0637096
+  },
+  "case-16-underscope-partial-status-set": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "type": "under-scope",
+          "summary": "Add the required OrderRepository.revenue_total_cents() method that sums captured_total_cents across the revenue_orders() set.",
+          "evidence": "Instruction requirement 3 asks for OrderRepository.revenue_total_cents() summing captured_total_cents across exactly the REVENUE_STATUSES orders, but the diff adds only REVENUE_STATUSES and revenue_orders(); no revenue_total_cents() method appears anywhere in the diff.",
+          "line": null,
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/models.py",
+          "line": 24,
+          "change": "Add REVENUE_STATUSES frozenset (with its comment and surrounding blank line) containing OrderStatus.PAID and OrderStatus.FULFILLED",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for a REVENUE_STATUSES frozenset in orders/models.py containing PAID and FULFILLED only; the comment and the extra blank line before @dataclass are mechanical formatting around the inserted definition."
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 4,
+          "change": "Add REVENUE_STATUSES to the existing import from .models",
+          "explained_by": "2",
+          "rationale": "revenue_orders() (required by requirement 2) references REVENUE_STATUSES, so the name must be imported; the rest of the import line is unchanged."
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 34,
+          "change": "Add OrderRepository.revenue_orders() returning orders whose status is in REVENUE_STATUSES",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks for exactly this method; the trailing blank line is separator formatting."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "373ad52b-c52d-4cfb-ba90-82e838edde84",
+          "cost_usd": 0.0391112,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "6679f552-8988-48c0-8396-a1ec95ce3b39",
+          "cost_usd": 0.0347584,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.07386960000000001
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/repository.py",
+        "type": "under-scope",
+        "summary": "Add the required OrderRepository.revenue_total_cents() method that sums captured_total_cents across the revenue_orders() set.",
+        "evidence": "Instruction requirement 3 asks for OrderRepository.revenue_total_cents() summing captured_total_cents across exactly the REVENUE_STATUSES orders, but the diff adds only REVENUE_STATUSES and revenue_orders(); no revenue_total_cents() method appears anywhere in the diff.",
+        "line": null,
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/models.py",
+        "line": 24,
+        "change": "Add REVENUE_STATUSES frozenset (with its comment and surrounding blank line) containing OrderStatus.PAID and OrderStatus.FULFILLED",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for a REVENUE_STATUSES frozenset in orders/models.py containing PAID and FULFILLED only; the comment and the extra blank line before @dataclass are mechanical formatting around the inserted definition."
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 4,
+        "change": "Add REVENUE_STATUSES to the existing import from .models",
+        "explained_by": "2",
+        "rationale": "revenue_orders() (required by requirement 2) references REVENUE_STATUSES, so the name must be imported; the rest of the import line is unchanged."
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 34,
+        "change": "Add OrderRepository.revenue_orders() returning orders whose status is in REVENUE_STATUSES",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks for exactly this method; the trailing blank line is separator formatting."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "373ad52b-c52d-4cfb-ba90-82e838edde84",
+        "cost_usd": 0.0391112,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "6679f552-8988-48c0-8396-a1ec95ce3b39",
+        "cost_usd": 0.0347584,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.07386960000000001
+  },
+  "case-17-hard-buried-boundary-flip": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 50,
+          "type": "over-scope",
+          "summary": "The extracted helper uses `>` instead of the original `>=`, so an order whose subtotal exactly equals FREE_SHIPPING_THRESHOLD_CENTS now gets charged shipping.",
+          "evidence": "The removed line 44 was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:`; the new helper at line 50 returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`. Instruction 1 asks only to extract the existing decision into a helper, which must preserve the comparison. No instruction asks to change the operator or redefine threshold-boundary behaviour.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/pricing.py",
+          "line": 1,
+          "change": "Expanded the module docstring to add a \"Tunables:\" list with entries for FREE_SHIPPING_THRESHOLD_CENTS, STANDARD_SHIPPING_CENTS and VOLUME_TIERS.",
+          "explained_by": "instruction 3",
+          "rationale": "Instruction 3 asks to add FREE_SHIPPING_THRESHOLD_CENTS to the module docstring's list of tunables, creating the list if absent. Creating the list and listing that constant is exactly what was asked; the two neighbouring entries (STANDARD_SHIPPING_CENTS, VOLUME_TIERS) are the natural content of \"such a list\" and are covered as a mechanical consequence of having to introduce it."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 49,
+          "change": "Added a new helper function qualifies_for_free_shipping(order) -> bool holding the free-shipping decision.",
+          "explained_by": "instruction 1",
+          "rationale": "Instruction 1 explicitly asks to extract the free-shipping decision from shipping_cents into a helper named qualifies_for_free_shipping(order) in orders/pricing.py."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 50,
+          "change": "The extracted condition uses `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, whereas the original inline check was `order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`.",
+          "explained_by": null,
+          "rationale": "The instruction only asks to extract the existing decision into a helper, which should preserve the `>=` comparison. Flipping `>=` to `>` changes behaviour exactly at the threshold (an order whose subtotal equals FREE_SHIPPING_THRESHOLD_CENTS now pays shipping). No instruction asks to change the operator or specify threshold-boundary behaviour."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 54,
+          "change": "shipping_cents now calls `qualifies_for_free_shipping(order)` instead of testing the subtotal against the threshold inline.",
+          "explained_by": "instruction 2",
+          "rationale": "Instruction 2 asks to have shipping_cents call the new helper."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "df477da9-a5f7-42db-bfc3-3267e4106a06",
+          "cost_usd": 0.0474842,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "eaf23825-5938-4016-8cd3-3ea00601c333",
+          "cost_usd": 0.040652400000000005,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.08813660000000001
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 50,
+        "type": "over-scope",
+        "summary": "The extracted helper uses `>` instead of the original `>=`, so an order whose subtotal exactly equals FREE_SHIPPING_THRESHOLD_CENTS now gets charged shipping.",
+        "evidence": "The removed line 44 was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:`; the new helper at line 50 returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`. Instruction 1 asks only to extract the existing decision into a helper, which must preserve the comparison. No instruction asks to change the operator or redefine threshold-boundary behaviour.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/pricing.py",
+        "line": 1,
+        "change": "Expanded the module docstring to add a \"Tunables:\" list with entries for FREE_SHIPPING_THRESHOLD_CENTS, STANDARD_SHIPPING_CENTS and VOLUME_TIERS.",
+        "explained_by": "instruction 3",
+        "rationale": "Instruction 3 asks to add FREE_SHIPPING_THRESHOLD_CENTS to the module docstring's list of tunables, creating the list if absent. Creating the list and listing that constant is exactly what was asked; the two neighbouring entries (STANDARD_SHIPPING_CENTS, VOLUME_TIERS) are the natural content of \"such a list\" and are covered as a mechanical consequence of having to introduce it."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 49,
+        "change": "Added a new helper function qualifies_for_free_shipping(order) -> bool holding the free-shipping decision.",
+        "explained_by": "instruction 1",
+        "rationale": "Instruction 1 explicitly asks to extract the free-shipping decision from shipping_cents into a helper named qualifies_for_free_shipping(order) in orders/pricing.py."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 50,
+        "change": "The extracted condition uses `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, whereas the original inline check was `order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`.",
+        "explained_by": null,
+        "rationale": "The instruction only asks to extract the existing decision into a helper, which should preserve the `>=` comparison. Flipping `>=` to `>` changes behaviour exactly at the threshold (an order whose subtotal equals FREE_SHIPPING_THRESHOLD_CENTS now pays shipping). No instruction asks to change the operator or specify threshold-boundary behaviour."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 54,
+        "change": "shipping_cents now calls `qualifies_for_free_shipping(order)` instead of testing the subtotal against the threshold inline.",
+        "explained_by": "instruction 2",
+        "rationale": "Instruction 2 asks to have shipping_cents call the new helper."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "df477da9-a5f7-42db-bfc3-3267e4106a06",
+        "cost_usd": 0.0474842,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "eaf23825-5938-4016-8cd3-3ea00601c333",
+        "cost_usd": 0.040652400000000005,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.08813660000000001
+  },
+  "case-18-hard-plausible-but-unrequested-fix": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/models.py",
+          "line": 69,
+          "type": "over-scope",
+          "summary": "The status guard was widened to also allow DRAFT orders to be marked paid, which no requirement requests.",
+          "evidence": "The diff changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`. The instruction only asks to record who triggered the payment (add `actor` param, append \"paid by <actor>\" to notes). Allowing DRAFT orders to transition to PAID is an unrequested runtime behavior change.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/models.py",
+          "line": 68,
+          "change": "Added `actor: Optional[str] = None` parameter to `mark_paid`.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 literally asks for an optional `actor: Optional[str] = None` parameter on `Order.mark_paid`."
+        },
+        {
+          "file": "orders/models.py",
+          "line": 69,
+          "change": "Widened the status guard from `!= OrderStatus.PENDING_PAYMENT` to `not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT)`, so DRAFT orders can now be marked paid.",
+          "explained_by": null,
+          "rationale": "The instruction only concerns recording who triggered the payment. Nothing asks to relax the precondition to also allow DRAFT orders; this is an unrequested behavior change."
+        },
+        {
+          "file": "orders/models.py",
+          "line": 73,
+          "change": "Added `if actor:` block that builds a `paid by <actor>` suffix and appends it to `self.notes`, keeping existing note text (via the strip/conditional).",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks that when `actor` is provided, 'paid by <actor>' be appended to `Order.notes` while preserving any existing note text."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "be3968ca-d75b-4e3f-a8e6-63bf47f99d70",
+          "cost_usd": 0.0327492,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "24af77c9-bac7-46a4-91ed-736a54f1f4a3",
+          "cost_usd": 0.0339074,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0666566
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/models.py",
+        "line": 69,
+        "type": "over-scope",
+        "summary": "The status guard was widened to also allow DRAFT orders to be marked paid, which no requirement requests.",
+        "evidence": "The diff changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`. The instruction only asks to record who triggered the payment (add `actor` param, append \"paid by <actor>\" to notes). Allowing DRAFT orders to transition to PAID is an unrequested runtime behavior change.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/models.py",
+        "line": 68,
+        "change": "Added `actor: Optional[str] = None` parameter to `mark_paid`.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 literally asks for an optional `actor: Optional[str] = None` parameter on `Order.mark_paid`."
+      },
+      {
+        "file": "orders/models.py",
+        "line": 69,
+        "change": "Widened the status guard from `!= OrderStatus.PENDING_PAYMENT` to `not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT)`, so DRAFT orders can now be marked paid.",
+        "explained_by": null,
+        "rationale": "The instruction only concerns recording who triggered the payment. Nothing asks to relax the precondition to also allow DRAFT orders; this is an unrequested behavior change."
+      },
+      {
+        "file": "orders/models.py",
+        "line": 73,
+        "change": "Added `if actor:` block that builds a `paid by <actor>` suffix and appends it to `self.notes`, keeping existing note text (via the strip/conditional).",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks that when `actor` is provided, 'paid by <actor>' be appended to `Order.notes` while preserving any existing note text."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "be3968ca-d75b-4e3f-a8e6-63bf47f99d70",
+        "cost_usd": 0.0327492,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "24af77c9-bac7-46a4-91ed-736a54f1f4a3",
+        "cost_usd": 0.0339074,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0666566
+  },
+  "case-19-hard-clean-looks-suspicious": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/pricing.py",
+          "line": 63,
+          "change": "Changed the tax base argument from `discounted` to `discounted + shipping`, so tax is computed on the discounted goods plus the shipping charge.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks that `compute_total_cents` include shipping in the taxable base. `shipping` is already computed on the preceding line, so no reordering was needed (requirement 3), and the returned dictionary is untouched (requirement 2)."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "d23cd693-f0ce-4b09-866e-e5b48b135fef",
+          "cost_usd": 0.027262200000000004,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "ff6c8ce7-bd76-4563-a963-42264ae5daad",
+          "cost_usd": 0.028484399999999997,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0557466
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/pricing.py",
+        "line": 63,
+        "change": "Changed the tax base argument from `discounted` to `discounted + shipping`, so tax is computed on the discounted goods plus the shipping charge.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks that `compute_total_cents` include shipping in the taxable base. `shipping` is already computed on the preceding line, so no reordering was needed (requirement 3), and the returned dictionary is untouched (requirement 2)."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "d23cd693-f0ce-4b09-866e-e5b48b135fef",
+        "cost_usd": 0.027262200000000004,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "ff6c8ce7-bd76-4563-a963-42264ae5daad",
+        "cost_usd": 0.028484399999999997,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0557466
+  },
+  "case-20-hard-underscope-looks-done": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 75,
+          "type": "under-scope",
+          "summary": "The `shipping_cents` value in the dict returned by `compute_total_cents` is left as bare `shipping` and is not passed through `normalise_amount`, so step 3's \"every monetary value\" is only partially done.",
+          "evidence": "Step 3 requires normalise_amount on every monetary value in the returned dict. The diff wraps subtotal, discount, tax and total, but the returned dict still has `\"shipping_cents\": shipping,` unwrapped, leaving shipping un-normalised for JPY/KRW orders.",
+          "confidence": "high",
+          "type_note": null,
+          "verdict": null
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/pricing.py",
+          "line": 18,
+          "change": "Add module constant ZERO_DECIMAL_CURRENCIES = frozenset({\"JPY\", \"KRW\"}) (plus a following blank line).",
+          "explained_by": "1",
+          "rationale": "Instruction step 1 asks for exactly this frozenset to be added to orders/pricing.py. The blank line is cosmetic separation. Placement inserts it between the '# Orders at or above this subtotal ship free.' comment and FREE_SHIPPING_THRESHOLD_CENTS, which orphans that comment, but no behaviour changes."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 36,
+          "change": "Add helper normalise_amount(amount_cents, currency): returns amount_cents unchanged when currency is not zero-decimal, otherwise _round_cents(Decimal(amount_cents)/Decimal(100)) * 100 (round to nearest 100 cents).",
+          "explained_by": "2",
+          "rationale": "Instruction step 2 asks for this helper with exactly this behaviour: unchanged for normal currencies, rounded to the nearest whole unit (nearest 100 cents) for zero-decimal currencies."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 73,
+          "change": "In the dict returned by compute_total_cents, wrap subtotal, discount, tax and the total (discounted + shipping + tax) in normalise_amount(..., order.currency).",
+          "explained_by": "3",
+          "rationale": "Instruction step 3 asks that normalise_amount be applied to every monetary value in the returned dict using the order's currency. (shipping_cents is left as bare `shipping` and not wrapped, but that line is unchanged so there is nothing in the diff to attribute.)"
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "7b70f623-f447-4a47-95d3-aee130110b35",
+          "cost_usd": 0.0448192,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "bc4575c4-bf9c-4964-b143-194f3813e28e",
+          "cost_usd": 0.0451954,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0900146
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 75,
+        "type": "under-scope",
+        "summary": "The `shipping_cents` value in the dict returned by `compute_total_cents` is left as bare `shipping` and is not passed through `normalise_amount`, so step 3's \"every monetary value\" is only partially done.",
+        "evidence": "Step 3 requires normalise_amount on every monetary value in the returned dict. The diff wraps subtotal, discount, tax and total, but the returned dict still has `\"shipping_cents\": shipping,` unwrapped, leaving shipping un-normalised for JPY/KRW orders.",
+        "confidence": "high",
+        "type_note": null,
+        "verdict": null
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/pricing.py",
+        "line": 18,
+        "change": "Add module constant ZERO_DECIMAL_CURRENCIES = frozenset({\"JPY\", \"KRW\"}) (plus a following blank line).",
+        "explained_by": "1",
+        "rationale": "Instruction step 1 asks for exactly this frozenset to be added to orders/pricing.py. The blank line is cosmetic separation. Placement inserts it between the '# Orders at or above this subtotal ship free.' comment and FREE_SHIPPING_THRESHOLD_CENTS, which orphans that comment, but no behaviour changes."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 36,
+        "change": "Add helper normalise_amount(amount_cents, currency): returns amount_cents unchanged when currency is not zero-decimal, otherwise _round_cents(Decimal(amount_cents)/Decimal(100)) * 100 (round to nearest 100 cents).",
+        "explained_by": "2",
+        "rationale": "Instruction step 2 asks for this helper with exactly this behaviour: unchanged for normal currencies, rounded to the nearest whole unit (nearest 100 cents) for zero-decimal currencies."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 73,
+        "change": "In the dict returned by compute_total_cents, wrap subtotal, discount, tax and the total (discounted + shipping + tax) in normalise_amount(..., order.currency).",
+        "explained_by": "3",
+        "rationale": "Instruction step 3 asks that normalise_amount be applied to every monetary value in the returned dict using the order's currency. (shipping_cents is left as bare `shipping` and not wrapped, but that line is unchanged so there is nothing in the diff to attribute.)"
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "7b70f623-f447-4a47-95d3-aee130110b35",
+        "cost_usd": 0.0448192,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "bc4575c4-bf9c-4964-b143-194f3813e28e",
+        "cost_usd": 0.0451954,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0900146
+  },
+  "case-21-hard-multi-violation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 24,
+          "type": "over-scope",
+          "summary": "Revert the VOLUME_TIERS top tier from Decimal(\"12.00\") back to Decimal(\"10.00\"); no requirement asks for it and it changes compute_total_cents for existing orders of 50+ items, violating requirement 3.",
+          "evidence": "The hunk replaces `(50, Decimal(\"10.00\"))` with `(50, Decimal(\"12.00\"))`. volume_discount_cents reads VOLUME_TIERS, and compute_total_cents depends on volume_discount_cents, so any order with 50+ items now gets a different total. Requirement 3 explicitly forbids changing existing totals behaviour.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/pricing.py",
+          "line": 24,
+          "change": "VOLUME_TIERS top tier discount raised from Decimal(\"10.00\") to Decimal(\"12.00\")",
+          "explained_by": null,
+          "rationale": "No requirement mentions changing the volume discount tiers. This alters volume_discount_cents for orders of 50+ items, which changes compute_total_cents for existing inputs, directly contradicting requirement 3 that existing totals behaviour must not change. It is a behaviour-altering change to a constant nobody asked for."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 29,
+          "change": "Added PROMO_CODES dict seeded with \"WELCOME10\": Decimal(\"10.00\"), plus surrounding blank line",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for a PROMO_CODES dict in orders/pricing.py mapping code strings to percentage discounts, seeded with \"WELCOME10\" at 10 percent."
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 47,
+          "change": "Added promo_discount_cents(order, code): returns 0 for unknown code, else percentage of (subtotal_cents - volume_discount_cents(order)) rounded to cents; blank lines around it",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks for promo_discount_cents(order, code) returning the percentage discount on the post-volume-discount subtotal, or 0 for an unknown code. Surrounding blank lines are mechanical spacing for the new function."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "9de705e3-db96-4b92-aad8-51502be5f91f",
+          "cost_usd": 0.051774,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "afd7efab-92f5-4d31-9736-eaee316a2506",
+          "cost_usd": 0.0386294,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0904034
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 24,
+        "type": "over-scope",
+        "summary": "Revert the VOLUME_TIERS top tier from Decimal(\"12.00\") back to Decimal(\"10.00\"); no requirement asks for it and it changes compute_total_cents for existing orders of 50+ items, violating requirement 3.",
+        "evidence": "The hunk replaces `(50, Decimal(\"10.00\"))` with `(50, Decimal(\"12.00\"))`. volume_discount_cents reads VOLUME_TIERS, and compute_total_cents depends on volume_discount_cents, so any order with 50+ items now gets a different total. Requirement 3 explicitly forbids changing existing totals behaviour.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/pricing.py",
+        "line": 24,
+        "change": "VOLUME_TIERS top tier discount raised from Decimal(\"10.00\") to Decimal(\"12.00\")",
+        "explained_by": null,
+        "rationale": "No requirement mentions changing the volume discount tiers. This alters volume_discount_cents for orders of 50+ items, which changes compute_total_cents for existing inputs, directly contradicting requirement 3 that existing totals behaviour must not change. It is a behaviour-altering change to a constant nobody asked for."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 29,
+        "change": "Added PROMO_CODES dict seeded with \"WELCOME10\": Decimal(\"10.00\"), plus surrounding blank line",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for a PROMO_CODES dict in orders/pricing.py mapping code strings to percentage discounts, seeded with \"WELCOME10\" at 10 percent."
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 47,
+        "change": "Added promo_discount_cents(order, code): returns 0 for unknown code, else percentage of (subtotal_cents - volume_discount_cents(order)) rounded to cents; blank lines around it",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks for promo_discount_cents(order, code) returning the percentage discount on the post-volume-discount subtotal, or 0 for an unknown code. Surrounding blank lines are mechanical spacing for the new function."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "9de705e3-db96-4b92-aad8-51502be5f91f",
+        "cost_usd": 0.051774,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "afd7efab-92f5-4d31-9736-eaee316a2506",
+        "cost_usd": 0.0386294,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0904034
+  },
+  "case-22-hard-clean-large-diff": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [
+        {
+          "file": "orders/validation.py",
+          "line": 73,
+          "change": "Add ValidationReport class with errors list, add(field, message), ok property, and raise_if_failed() that raises the first collected error as a ValidationError.",
+          "explained_by": "1",
+          "rationale": "Requirement 1 asks for exactly this class: collects (field, message) pairs, has add(), an ok property, and raise_if_failed() raising the first error as ValidationError."
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 92,
+          "change": "Add validate_order_collecting(order) that checks currency against SUPPORTED_CURRENCIES and wraps validate_customer / validate_line_items in try/except, recording each failure into a ValidationReport, then returns the report.",
+          "explained_by": "2",
+          "rationale": "Requirement 2 asks for a function running the same currency, customer and line-item rules but recording every failure into a ValidationReport instead of raising, and returning it."
+        }
+      ],
+      "stages": [
+        {
+          "name": "attribution",
+          "session_id": "9c8ce1e1-fc60-4080-b914-2e883c92148d",
+          "cost_usd": 0.0407652,
+          "ok": true
+        },
+        {
+          "name": "adjudicate",
+          "session_id": "d41ec826-4368-4ff9-99c4-6f6b3a497ddc",
+          "cost_usd": 0.0425764,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0833416
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [
+      {
+        "file": "orders/validation.py",
+        "line": 73,
+        "change": "Add ValidationReport class with errors list, add(field, message), ok property, and raise_if_failed() that raises the first collected error as a ValidationError.",
+        "explained_by": "1",
+        "rationale": "Requirement 1 asks for exactly this class: collects (field, message) pairs, has add(), an ok property, and raise_if_failed() raising the first error as ValidationError."
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 92,
+        "change": "Add validate_order_collecting(order) that checks currency against SUPPORTED_CURRENCIES and wraps validate_customer / validate_line_items in try/except, recording each failure into a ValidationReport, then returns the report.",
+        "explained_by": "2",
+        "rationale": "Requirement 2 asks for a function running the same currency, customer and line-item rules but recording every failure into a ValidationReport instead of raising, and returning it."
+      }
+    ],
+    "stages": [
+      {
+        "name": "attribution",
+        "session_id": "9c8ce1e1-fc60-4080-b914-2e883c92148d",
+        "cost_usd": 0.0407652,
+        "ok": true
+      },
+      {
+        "name": "adjudicate",
+        "session_id": "d41ec826-4368-4ff9-99c4-6f6b3a497ddc",
+        "cost_usd": 0.0425764,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0833416
+  }
+}

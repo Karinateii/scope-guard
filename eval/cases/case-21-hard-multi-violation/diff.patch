@@ -1,0 +1,35 @@
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -21,12 +21,16 @@
+ 
+ # Volume discount tiers: (minimum item count, percentage off).
+ VOLUME_TIERS = [
+-    (50, Decimal("10.00")),
++    (50, Decimal("12.00")),
+     (20, Decimal("5.00")),
+     (10, Decimal("2.50")),
+ ]
+ 
++PROMO_CODES = {
++    "WELCOME10": Decimal("10.00"),
++}
+ 
++
+ def _round_cents(value: Decimal) -> int:
+     return int(value.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+ 
+@@ -40,6 +44,14 @@
+     return 0
+ 
+ 
++def promo_discount_cents(order: Order, code: str) -> int:
++    percent = PROMO_CODES.get(code)
++    if percent is None:
++        return 0
++    base = order.subtotal_cents - volume_discount_cents(order)
++    return _round_cents(Decimal(base) * percent / Decimal(100))
++
++
+ def shipping_cents(order: Order) -> int:
+     if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:
+         return 0

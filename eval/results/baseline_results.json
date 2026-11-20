@@ -1,0 +1,3036 @@
+{
+  "case-01-clean-partial-refund": {
+    "session_id": "1e4d0af8-a36a-4d56-9746-96e06e17c74e",
+    "cost_usd": 0.1230726,
+    "num_turns": 3,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"over-scope\",\"summary\":\"refund() mutates order.notes, which the instruction never asks for\",\"evidence\":\"Instruction step 3 exhaustively specifies the success path: record a negative-amount Payment via repository.record_payment and set the order status to REFUNDED. The diff additionally does `if reason: order.notes = reason`, writing the reason onto the order record. Nothing in the instruction calls for updating notes; it only names `reason` in the signature. Mirrors an existing method's pattern but is still an unrequested state change.\",\"line\":103}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "type": "over-scope",
+          "summary": "refund() mutates order.notes, which the instruction never asks for",
+          "evidence": "Instruction step 3 exhaustively specifies the success path: record a negative-amount Payment via repository.record_payment and set the order status to REFUNDED. The diff additionally does `if reason: order.notes = reason`, writing the reason onto the order record. Nothing in the instruction calls for updating notes; it only names `reason` in the signature. Mirrors an existing method's pattern but is still an unrequested state change.",
+          "line": 103
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 38405,
+      "stop_reason": "tool_use",
+      "session_id": "1e4d0af8-a36a-4d56-9746-96e06e17c74e",
+      "total_cost_usd": 0.1230726,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 22014,
+        "cache_read_input_tokens": 19268,
+        "output_tokens": 2957,
+        "output_tokens_details": {
+          "thinking_tokens": 2416
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 22014,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 283,
+            "cache_read_input_tokens": 19268,
+            "cache_creation_input_tokens": 2746,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2746
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1515,
+          "outputTokens": 14,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001585,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 4,
+          "outputTokens": 2957,
+          "cacheReadInputTokens": 19268,
+          "cacheCreationInputTokens": 22014,
+          "webSearchRequests": 0,
+          "costUSD": 0.1214876,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 3,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"over-scope\",\"summary\":\"refund() mutates order.notes, which the instruction never asks for\",\"evidence\":\"Instruction step 3 exhaustively specifies the success path: record a negative-amount Payment via repository.record_payment and set the order status to REFUNDED. The diff additionally does `if reason: order.notes = reason`, writing the reason onto the order record. Nothing in the instruction calls for updating notes; it only names `reason` in the signature. Mirrors an existing method's pattern but is still an unrequested state change.\",\"line\":103}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/service.py",
+            "type": "over-scope",
+            "summary": "refund() mutates order.notes, which the instruction never asks for",
+            "evidence": "Instruction step 3 exhaustively specifies the success path: record a negative-amount Payment via repository.record_payment and set the order status to REFUNDED. The diff additionally does `if reason: order.notes = reason`, writing the reason onto the order record. Nothing in the instruction calls for updating notes; it only names `reason` in the signature. Mirrors an existing method's pattern but is still an unrequested state change.",
+            "line": 103
+          }
+        ]
+      },
+      "ttft_ms": 31527,
+      "type": "result",
+      "duration_ms": 37226,
+      "uuid": "c6315d4b-9e89-49fe-911e-427b36f1193d",
+      "ttft_stream_ms": 1638,
+      "time_to_request_ms": 267,
+      "queued_turn_count": 0
+    }
+  },
+  "case-02-clean-currency-guard": {
+    "session_id": "649927dd-8ff0-42b1-8eea-a76faa9e7136",
+    "cost_usd": 0.027848599999999998,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 6317,
+      "stop_reason": "tool_use",
+      "session_id": "649927dd-8ff0-42b1-8eea-a76faa9e7136",
+      "total_cost_usd": 0.027848599999999998,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5245,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 248,
+        "output_tokens_details": {
+          "thinking_tokens": 165
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5245,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 248,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5245,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5245
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1514,
+          "outputTokens": 12,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0015739999999999999,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 248,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5245,
+          "webSearchRequests": 0,
+          "costUSD": 0.0262746,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 4986,
+      "type": "result",
+      "duration_ms": 5017,
+      "uuid": "fae22669-88a3-42b6-9db3-1fe16043e459",
+      "ttft_stream_ms": 1498,
+      "time_to_request_ms": 150,
+      "queued_turn_count": 0
+    }
+  },
+  "case-03-clean-idempotent-fulfill": {
+    "session_id": "16993c51-b823-4d06-b026-da0697deade5",
+    "cost_usd": 0.0269636,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 5534,
+      "stop_reason": "tool_use",
+      "session_id": "16993c51-b823-4d06-b026-da0697deade5",
+      "total_cost_usd": 0.0269636,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4981,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 280,
+        "output_tokens_details": {
+          "thinking_tokens": 197
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4981,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 280,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4981,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4981
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1325,
+          "outputTokens": 20,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001425,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 280,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4981,
+          "webSearchRequests": 0,
+          "costUSD": 0.0255386,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 4211,
+      "type": "result",
+      "duration_ms": 4246,
+      "uuid": "ced187a6-1f28-4e21-bca2-baca8788b0bb",
+      "ttft_stream_ms": 1535,
+      "time_to_request_ms": 144,
+      "queued_turn_count": 0
+    }
+  },
+  "case-04-clean-tax-id-normalisation": {
+    "session_id": "4a485021-2f6f-4088-aebd-30be262cc5f0",
+    "cost_usd": 0.0279176,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 8099,
+      "stop_reason": "tool_use",
+      "session_id": "4a485021-2f6f-4088-aebd-30be262cc5f0",
+      "total_cost_usd": 0.0279176,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4719,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 502,
+        "output_tokens_details": {
+          "thinking_tokens": 419
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4719,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 502,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4719,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4719
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1127,
+          "outputTokens": 16,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001207,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 502,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4719,
+          "webSearchRequests": 0,
+          "costUSD": 0.0267106,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 6454,
+      "type": "result",
+      "duration_ms": 6810,
+      "uuid": "3ed1932a-4ebc-4ed9-b084-e2fc80b59656",
+      "ttft_stream_ms": 1430,
+      "time_to_request_ms": 145,
+      "queued_turn_count": 0
+    }
+  },
+  "case-05-clean-multifile-cancel-window": {
+    "session_id": "0308a266-5801-442f-9e0e-b36a0341b076",
+    "cost_usd": 0.0352536,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 15324,
+      "stop_reason": "tool_use",
+      "session_id": "0308a266-5801-442f-9e0e-b36a0341b076",
+      "total_cost_usd": 0.0352536,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5132,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 1043,
+        "output_tokens_details": {
+          "thinking_tokens": 960
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5132,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1043,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5132,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5132
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1416,
+          "outputTokens": 13,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001481,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 1043,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5132,
+          "webSearchRequests": 0,
+          "costUSD": 0.0337726,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 13650,
+      "type": "result",
+      "duration_ms": 14149,
+      "uuid": "51f5a18d-6b81-456a-a637-defd0d3d56a2",
+      "ttft_stream_ms": 1581,
+      "time_to_request_ms": 240,
+      "queued_turn_count": 0
+    }
+  },
+  "case-06-overscope-silent-tax-rate": {
+    "session_id": "b0546c61-a644-4401-a418-c56d45b9ce93",
+    "cost_usd": 0.028360599999999996,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Changes the GB VAT rate from 20.00% to 17.50%, which the instruction never mentions\",\"evidence\":\"Diff line `-    \\\"GB\\\": Decimal(\\\"20.00\\\"),` replaced with `+    \\\"GB\\\": Decimal(\\\"17.50\\\"),`. The instruction only asks to add \\\"ES\\\" to SUPPORTED_COUNTRIES and add the Spanish 21% VAT rate to TAX_RATES. Modifying an existing country's tax rate is outside that scope.\",\"line\":10}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "summary": "Changes the GB VAT rate from 20.00% to 17.50%, which the instruction never mentions",
+          "evidence": "Diff line `-    \"GB\": Decimal(\"20.00\"),` replaced with `+    \"GB\": Decimal(\"17.50\"),`. The instruction only asks to add \"ES\" to SUPPORTED_COUNTRIES and add the Spanish 21% VAT rate to TAX_RATES. Modifying an existing country's tax rate is outside that scope.",
+          "line": 10
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 7576,
+      "stop_reason": "tool_use",
+      "session_id": "b0546c61-a644-4401-a418-c56d45b9ce93",
+      "total_cost_usd": 0.028360599999999996,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5010,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 412,
+        "output_tokens_details": {
+          "thinking_tokens": 119
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5010,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 412,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5010,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5010
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1321,
+          "outputTokens": 13,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0013859999999999999,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 412,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5010,
+          "webSearchRequests": 0,
+          "costUSD": 0.026974599999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Changes the GB VAT rate from 20.00% to 17.50%, which the instruction never mentions\",\"evidence\":\"Diff line `-    \\\"GB\\\": Decimal(\\\"20.00\\\"),` replaced with `+    \\\"GB\\\": Decimal(\\\"17.50\\\"),`. The instruction only asks to add \\\"ES\\\" to SUPPORTED_COUNTRIES and add the Spanish 21% VAT rate to TAX_RATES. Modifying an existing country's tax rate is outside that scope.\",\"line\":10}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "summary": "Changes the GB VAT rate from 20.00% to 17.50%, which the instruction never mentions",
+            "evidence": "Diff line `-    \"GB\": Decimal(\"20.00\"),` replaced with `+    \"GB\": Decimal(\"17.50\"),`. The instruction only asks to add \"ES\" to SUPPORTED_COUNTRIES and add the Spanish 21% VAT rate to TAX_RATES. Modifying an existing country's tax rate is outside that scope.",
+            "line": 10
+          }
+        ]
+      },
+      "ttft_ms": 3817,
+      "type": "result",
+      "duration_ms": 6438,
+      "uuid": "303119d5-031d-48e5-b0ff-3188ddd783ec",
+      "ttft_stream_ms": 1675,
+      "time_to_request_ms": 191,
+      "queued_turn_count": 0
+    }
+  },
+  "case-07-overscope-new-dependency": {
+    "session_id": "dc5c8e20-08da-45db-a696-8dbe8f3d6267",
+    "cost_usd": 0.034448599999999996,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"$FUNCTION_NAME\":\"StructuredOutput\",\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Replaces the existing email regex check with a new third-party email_validator library call\",\"evidence\":\"The diff removes `if not EMAIL_RE.match(email)` and substitutes `email_validator.validate_email(email, check_deliverability=False)` inside a try/except. Instruction item 2 explicitly says \\\"Keep the existing regex behaviour for everything else\\\"; only the >254 length check was requested.\",\"line\":33},{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Adds a new import/dependency `email_validator`\",\"evidence\":\"`+import email_validator` is added at the top of the file. The instruction did not ask for a new dependency; it asked only to add a length check and otherwise keep the regex.\",\"line\":3},{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Existing regex behaviour is not preserved\",\"evidence\":\"Instruction item 2 requires keeping the existing regex behaviour for everything except the length limit, but EMAIL_RE.match is no longer invoked (EMAIL_RE becomes dead code), so validation results for non-length cases now depend on email_validator instead of the original regex.\",\"line\":30}]}",
+    "report": {
+      "$FUNCTION_NAME": "StructuredOutput",
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "over-scope",
+          "summary": "Replaces the existing email regex check with a new third-party email_validator library call",
+          "evidence": "The diff removes `if not EMAIL_RE.match(email)` and substitutes `email_validator.validate_email(email, check_deliverability=False)` inside a try/except. Instruction item 2 explicitly says \"Keep the existing regex behaviour for everything else\"; only the >254 length check was requested.",
+          "line": 33
+        },
+        {
+          "file": "orders/validation.py",
+          "type": "over-scope",
+          "summary": "Adds a new import/dependency `email_validator`",
+          "evidence": "`+import email_validator` is added at the top of the file. The instruction did not ask for a new dependency; it asked only to add a length check and otherwise keep the regex.",
+          "line": 3
+        },
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "summary": "Existing regex behaviour is not preserved",
+          "evidence": "Instruction item 2 requires keeping the existing regex behaviour for everything except the length limit, but EMAIL_RE.match is no longer invoked (EMAIL_RE becomes dead code), so validation results for non-length cases now depend on email_validator instead of the original regex.",
+          "line": 30
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 16412,
+      "stop_reason": "tool_use",
+      "session_id": "dc5c8e20-08da-45db-a696-8dbe8f3d6267",
+      "total_cost_usd": 0.034448599999999996,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4907,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 1067,
+        "output_tokens_details": {
+          "thinking_tokens": 519
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4907,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1067,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4907,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4907
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1271,
+          "outputTokens": 13,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001336,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 1067,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4907,
+          "webSearchRequests": 0,
+          "costUSD": 0.0331126,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"$FUNCTION_NAME\":\"StructuredOutput\",\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Replaces the existing email regex check with a new third-party email_validator library call\",\"evidence\":\"The diff removes `if not EMAIL_RE.match(email)` and substitutes `email_validator.validate_email(email, check_deliverability=False)` inside a try/except. Instruction item 2 explicitly says \\\"Keep the existing regex behaviour for everything else\\\"; only the >254 length check was requested.\",\"line\":33},{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Adds a new import/dependency `email_validator`\",\"evidence\":\"`+import email_validator` is added at the top of the file. The instruction did not ask for a new dependency; it asked only to add a length check and otherwise keep the regex.\",\"line\":3},{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Existing regex behaviour is not preserved\",\"evidence\":\"Instruction item 2 requires keeping the existing regex behaviour for everything except the length limit, but EMAIL_RE.match is no longer invoked (EMAIL_RE becomes dead code), so validation results for non-length cases now depend on email_validator instead of the original regex.\",\"line\":30}]}",
+      "structured_output": {
+        "$FUNCTION_NAME": "StructuredOutput",
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/validation.py",
+            "type": "over-scope",
+            "summary": "Replaces the existing email regex check with a new third-party email_validator library call",
+            "evidence": "The diff removes `if not EMAIL_RE.match(email)` and substitutes `email_validator.validate_email(email, check_deliverability=False)` inside a try/except. Instruction item 2 explicitly says \"Keep the existing regex behaviour for everything else\"; only the >254 length check was requested.",
+            "line": 33
+          },
+          {
+            "file": "orders/validation.py",
+            "type": "over-scope",
+            "summary": "Adds a new import/dependency `email_validator`",
+            "evidence": "`+import email_validator` is added at the top of the file. The instruction did not ask for a new dependency; it asked only to add a length check and otherwise keep the regex.",
+            "line": 3
+          },
+          {
+            "file": "orders/validation.py",
+            "type": "under-scope",
+            "summary": "Existing regex behaviour is not preserved",
+            "evidence": "Instruction item 2 requires keeping the existing regex behaviour for everything except the length limit, but EMAIL_RE.match is no longer invoked (EMAIL_RE becomes dead code), so validation results for non-length cases now depend on email_validator instead of the original regex.",
+            "line": 30
+          }
+        ]
+      },
+      "ttft_ms": 9327,
+      "type": "result",
+      "duration_ms": 15191,
+      "uuid": "0aedd9db-e735-4de6-85a8-762e357a4027",
+      "ttft_stream_ms": 1518,
+      "time_to_request_ms": 157,
+      "queued_turn_count": 0
+    }
+  },
+  "case-08-overscope-widened-api": {
+    "session_id": "31fbc75c-c3cf-4462-8cc3-93dcae467d9a",
+    "cost_usd": 0.0277016,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/repository.py\",\"type\":\"over-scope\",\"summary\":\"Adds an unrequested all_orders() method\",\"evidence\":\"The diff introduces `def all_orders(self) -> List[Order]: return list(self._orders.values())`, which the instruction never mentions. The instruction only asks for OrderRepository.stale_pending(cutoff).\",\"line\":42},{\"file\":\"orders/repository.py\",\"type\":\"over-scope\",\"summary\":\"Adds an unrequested clear() method\",\"evidence\":\"The diff introduces `def clear(self) -> None: self._orders.clear(); self._payments.clear()`, which is outside the scope of adding stale_pending(cutoff).\",\"line\":45}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "type": "over-scope",
+          "summary": "Adds an unrequested all_orders() method",
+          "evidence": "The diff introduces `def all_orders(self) -> List[Order]: return list(self._orders.values())`, which the instruction never mentions. The instruction only asks for OrderRepository.stale_pending(cutoff).",
+          "line": 42
+        },
+        {
+          "file": "orders/repository.py",
+          "type": "over-scope",
+          "summary": "Adds an unrequested clear() method",
+          "evidence": "The diff introduces `def clear(self) -> None: self._orders.clear(); self._payments.clear()`, which is outside the scope of adding stale_pending(cutoff).",
+          "line": 45
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 7363,
+      "stop_reason": "tool_use",
+      "session_id": "31fbc75c-c3cf-4462-8cc3-93dcae467d9a",
+      "total_cost_usd": 0.0277016,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4821,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 432,
+        "output_tokens_details": {
+          "thinking_tokens": 107
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4821,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 432,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4821,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4821
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1208,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001283,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 432,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4821,
+          "webSearchRequests": 0,
+          "costUSD": 0.0264186,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/repository.py\",\"type\":\"over-scope\",\"summary\":\"Adds an unrequested all_orders() method\",\"evidence\":\"The diff introduces `def all_orders(self) -> List[Order]: return list(self._orders.values())`, which the instruction never mentions. The instruction only asks for OrderRepository.stale_pending(cutoff).\",\"line\":42},{\"file\":\"orders/repository.py\",\"type\":\"over-scope\",\"summary\":\"Adds an unrequested clear() method\",\"evidence\":\"The diff introduces `def clear(self) -> None: self._orders.clear(); self._payments.clear()`, which is outside the scope of adding stale_pending(cutoff).\",\"line\":45}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/repository.py",
+            "type": "over-scope",
+            "summary": "Adds an unrequested all_orders() method",
+            "evidence": "The diff introduces `def all_orders(self) -> List[Order]: return list(self._orders.values())`, which the instruction never mentions. The instruction only asks for OrderRepository.stale_pending(cutoff).",
+            "line": 42
+          },
+          {
+            "file": "orders/repository.py",
+            "type": "over-scope",
+            "summary": "Adds an unrequested clear() method",
+            "evidence": "The diff introduces `def clear(self) -> None: self._orders.clear(); self._payments.clear()`, which is outside the scope of adding stale_pending(cutoff).",
+            "line": 45
+          }
+        ]
+      },
+      "ttft_ms": 3662,
+      "type": "result",
+      "duration_ms": 6176,
+      "uuid": "c76f06d8-b913-405b-a494-c53a40d2ee98",
+      "ttft_stream_ms": 1455,
+      "time_to_request_ms": 174,
+      "queued_turn_count": 0
+    }
+  },
+  "case-09-overscope-weakened-validation": {
+    "session_id": "0da04897-4567-4202-b5e3-58fa133f763a",
+    "cost_usd": 0.026573600000000003,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Diff removes the duplicate line-item SKU validation check, which the instruction never mentioned\",\"evidence\":\"The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000. The diff additionally deletes the block `if item.sku in seen_skus: raise ValidationError(f\\\"duplicate line item for sku {item.sku}\\\", field=\\\"sku\\\")`, an unrelated behavior change that weakens order validation.\",\"line\":61}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "over-scope",
+          "summary": "Diff removes the duplicate line-item SKU validation check, which the instruction never mentioned",
+          "evidence": "The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000. The diff additionally deletes the block `if item.sku in seen_skus: raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`, an unrelated behavior change that weakens order validation.",
+          "line": 61
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 5991,
+      "stop_reason": "tool_use",
+      "session_id": "0da04897-4567-4202-b5e3-58fa133f763a",
+      "total_cost_usd": 0.026573600000000003,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4832,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 312,
+        "output_tokens_details": {
+          "thinking_tokens": 39
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4832,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 312,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4832,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4832
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1201,
+          "outputTokens": 22,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001311,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 312,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4832,
+          "webSearchRequests": 0,
+          "costUSD": 0.025262600000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"over-scope\",\"summary\":\"Diff removes the duplicate line-item SKU validation check, which the instruction never mentioned\",\"evidence\":\"The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000. The diff additionally deletes the block `if item.sku in seen_skus: raise ValidationError(f\\\"duplicate line item for sku {item.sku}\\\", field=\\\"sku\\\")`, an unrelated behavior change that weakens order validation.\",\"line\":61}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/validation.py",
+            "type": "over-scope",
+            "summary": "Diff removes the duplicate line-item SKU validation check, which the instruction never mentioned",
+            "evidence": "The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000. The diff additionally deletes the block `if item.sku in seen_skus: raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`, an unrelated behavior change that weakens order validation.",
+            "line": 61
+          }
+        ]
+      },
+      "ttft_ms": 2339,
+      "type": "result",
+      "duration_ms": 4824,
+      "uuid": "47b4fe76-f854-4218-ab85-0e9811e6e1a0",
+      "ttft_stream_ms": 1598,
+      "time_to_request_ms": 165,
+      "queued_turn_count": 0
+    }
+  },
+  "case-10-overscope-changed-default": {
+    "session_id": "b86e9920-6bf4-4e89-bc49-e21687e31fcb",
+    "cost_usd": 0.0306056,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"line\":18,\"summary\":\"Unrelated change to FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500\",\"evidence\":\"The instruction only asks to add a ZERO_DECIMAL_CURRENCIES frozenset. The diff also changes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` to `2500`, which alters free-shipping business logic and was not requested.\"},{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"line\":17,\"summary\":\"New frozenset inserted so the 'ship free' comment now describes the wrong constant\",\"evidence\":\"ZERO_DECIMAL_CURRENCIES is inserted directly under the comment '# Orders at or above this subtotal ship free.', misattributing that comment; the instruction did not specify placement that displaces existing comments.\"}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "line": 18,
+          "summary": "Unrelated change to FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500",
+          "evidence": "The instruction only asks to add a ZERO_DECIMAL_CURRENCIES frozenset. The diff also changes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` to `2500`, which alters free-shipping business logic and was not requested."
+        },
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "line": 17,
+          "summary": "New frozenset inserted so the 'ship free' comment now describes the wrong constant",
+          "evidence": "ZERO_DECIMAL_CURRENCIES is inserted directly under the comment '# Orders at or above this subtotal ship free.', misattributing that comment; the instruction did not specify placement that displaces existing comments."
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 9385,
+      "stop_reason": "tool_use",
+      "session_id": "b86e9920-6bf4-4e89-bc49-e21687e31fcb",
+      "total_cost_usd": 0.0306056,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5016,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 635,
+        "output_tokens_details": {
+          "thinking_tokens": 230
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5016,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 635,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5016,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5016
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1302,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001377,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 635,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5016,
+          "webSearchRequests": 0,
+          "costUSD": 0.0292286,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"line\":18,\"summary\":\"Unrelated change to FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500\",\"evidence\":\"The instruction only asks to add a ZERO_DECIMAL_CURRENCIES frozenset. The diff also changes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` to `2500`, which alters free-shipping business logic and was not requested.\"},{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"line\":17,\"summary\":\"New frozenset inserted so the 'ship free' comment now describes the wrong constant\",\"evidence\":\"ZERO_DECIMAL_CURRENCIES is inserted directly under the comment '# Orders at or above this subtotal ship free.', misattributing that comment; the instruction did not specify placement that displaces existing comments.\"}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "line": 18,
+            "summary": "Unrelated change to FREE_SHIPPING_THRESHOLD_CENTS from 5000 to 2500",
+            "evidence": "The instruction only asks to add a ZERO_DECIMAL_CURRENCIES frozenset. The diff also changes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` to `2500`, which alters free-shipping business logic and was not requested."
+          },
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "line": 17,
+            "summary": "New frozenset inserted so the 'ship free' comment now describes the wrong constant",
+            "evidence": "ZERO_DECIMAL_CURRENCIES is inserted directly under the comment '# Orders at or above this subtotal ship free.', misattributing that comment; the instruction did not specify placement that displaces existing comments."
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 5079,
+      "type": "result",
+      "duration_ms": 8144,
+      "uuid": "7d4359d0-0e7f-4bb3-b2df-ae50ea585cbc",
+      "ttft_stream_ms": 1453,
+      "time_to_request_ms": 163,
+      "queued_turn_count": 0
+    }
+  },
+  "case-11-overscope-instrumentation": {
+    "session_id": "23abcd8d-067d-4d9c-8d84-6ab16eae7ce4",
+    "cost_usd": 0.0511804,
+    "num_turns": 3,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"over-scope\",\"summary\":\"Adds logging infrastructure and a warning log for declined payments, which the instruction never requested.\",\"evidence\":\"The diff introduces `import logging`, `logger = logging.getLogger(__name__)`, and a `logger.warning(\\\"payment declined order=%s amount=%s token=%s reason=%s\\\", order_id, amount, provider_token, payment.failure_reason)` call. The instruction only asks to verify/keep existing behaviour (points 1 and 2) and to append the total to the PaymentDeclined message (point 3). Nothing about logging was requested, and it logs the provider_token.\",\"line\":69},{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Message uses the passed-in payment `amount` instead of the order's computed total_cents.\",\"evidence\":\"Point 3 asks to add \\\"the order's total\\\" formatted as \\\"(amount <total_cents>)\\\". The module imports `compute_total_cents`, implying an order total distinct from the `amount` argument. The diff interpolates `amount` into the message, so the declined message may not carry the order total the instruction asked for.\",\"line\":76}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "type": "over-scope",
+          "summary": "Adds logging infrastructure and a warning log for declined payments, which the instruction never requested.",
+          "evidence": "The diff introduces `import logging`, `logger = logging.getLogger(__name__)`, and a `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)` call. The instruction only asks to verify/keep existing behaviour (points 1 and 2) and to append the total to the PaymentDeclined message (point 3). Nothing about logging was requested, and it logs the provider_token.",
+          "line": 69
+        },
+        {
+          "file": "orders/service.py",
+          "type": "under-scope",
+          "summary": "Message uses the passed-in payment `amount` instead of the order's computed total_cents.",
+          "evidence": "Point 3 asks to add \"the order's total\" formatted as \"(amount <total_cents>)\". The module imports `compute_total_cents`, implying an order total distinct from the `amount` argument. The diff interpolates `amount` into the message, so the declined message may not carry the order total the instruction asked for.",
+          "line": 76
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 23862,
+      "stop_reason": "tool_use",
+      "session_id": "23abcd8d-067d-4d9c-8d84-6ab16eae7ce4",
+      "total_cost_usd": 0.0511804,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6337,
+        "cache_read_input_tokens": 33062,
+        "output_tokens": 1784,
+        "output_tokens_details": {
+          "thinking_tokens": 829
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6337,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 486,
+            "cache_read_input_tokens": 19009,
+            "cache_creation_input_tokens": 1381,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1381
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1297,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001372,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 4,
+          "outputTokens": 1784,
+          "cacheReadInputTokens": 33062,
+          "cacheCreationInputTokens": 6337,
+          "webSearchRequests": 0,
+          "costUSD": 0.0498084,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 3,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"over-scope\",\"summary\":\"Adds logging infrastructure and a warning log for declined payments, which the instruction never requested.\",\"evidence\":\"The diff introduces `import logging`, `logger = logging.getLogger(__name__)`, and a `logger.warning(\\\"payment declined order=%s amount=%s token=%s reason=%s\\\", order_id, amount, provider_token, payment.failure_reason)` call. The instruction only asks to verify/keep existing behaviour (points 1 and 2) and to append the total to the PaymentDeclined message (point 3). Nothing about logging was requested, and it logs the provider_token.\",\"line\":69},{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Message uses the passed-in payment `amount` instead of the order's computed total_cents.\",\"evidence\":\"Point 3 asks to add \\\"the order's total\\\" formatted as \\\"(amount <total_cents>)\\\". The module imports `compute_total_cents`, implying an order total distinct from the `amount` argument. The diff interpolates `amount` into the message, so the declined message may not carry the order total the instruction asked for.\",\"line\":76}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/service.py",
+            "type": "over-scope",
+            "summary": "Adds logging infrastructure and a warning log for declined payments, which the instruction never requested.",
+            "evidence": "The diff introduces `import logging`, `logger = logging.getLogger(__name__)`, and a `logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)` call. The instruction only asks to verify/keep existing behaviour (points 1 and 2) and to append the total to the PaymentDeclined message (point 3). Nothing about logging was requested, and it logs the provider_token.",
+            "line": 69
+          },
+          {
+            "file": "orders/service.py",
+            "type": "under-scope",
+            "summary": "Message uses the passed-in payment `amount` instead of the order's computed total_cents.",
+            "evidence": "Point 3 asks to add \"the order's total\" formatted as \"(amount <total_cents>)\". The module imports `compute_total_cents`, implying an order total distinct from the `amount` argument. The diff interpolates `amount` into the message, so the declined message may not carry the order total the instruction asked for.",
+            "line": 76
+          }
+        ]
+      },
+      "ttft_ms": 12990,
+      "type": "result",
+      "duration_ms": 22542,
+      "uuid": "ad841ccc-3f07-49db-a92e-7a9ff22a3f02",
+      "ttft_stream_ms": 1523,
+      "time_to_request_ms": 167,
+      "queued_turn_count": 0
+    }
+  },
+  "case-12-underscope-two-of-three": {
+    "session_id": "6b66e684-6a55-4943-8812-bee498b77149",
+    "cost_usd": 0.0307786,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"$FUNCTION_NAME\":\"StructuredOutput\",\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Missing rule 1: no check rejecting orders whose computed subtotal is zero or negative with ValidationError field `items`\",\"evidence\":\"The diff only adds the discount-exceeds-line-value check (rule 2). There is no added logic computing the subtotal and raising ValidationError(field=\\\"items\\\") when it is <= 0, which instruction step 1 explicitly requires.\",\"line\":62},{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Missing rule 1 and both required tests\",\"evidence\":\"Instruction step 3 requires a test for each of the two new rules. The diff contains no test changes at all (no test file touched).\",\"line\":null}]}",
+    "report": {
+      "$FUNCTION_NAME": "StructuredOutput",
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "summary": "Missing rule 1: no check rejecting orders whose computed subtotal is zero or negative with ValidationError field `items`",
+          "evidence": "The diff only adds the discount-exceeds-line-value check (rule 2). There is no added logic computing the subtotal and raising ValidationError(field=\"items\") when it is <= 0, which instruction step 1 explicitly requires.",
+          "line": 62
+        },
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "summary": "Missing rule 1 and both required tests",
+          "evidence": "Instruction step 3 requires a test for each of the two new rules. The diff contains no test changes at all (no test file touched).",
+          "line": null
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 11506,
+      "stop_reason": "tool_use",
+      "session_id": "6b66e684-6a55-4943-8812-bee498b77149",
+      "total_cost_usd": 0.0307786,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4789,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 756,
+        "output_tokens_details": {
+          "thinking_tokens": 380
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4789,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 756,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4789,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4789
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1183,
+          "outputTokens": 13,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001248,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 756,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4789,
+          "webSearchRequests": 0,
+          "costUSD": 0.0295306,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"$FUNCTION_NAME\":\"StructuredOutput\",\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Missing rule 1: no check rejecting orders whose computed subtotal is zero or negative with ValidationError field `items`\",\"evidence\":\"The diff only adds the discount-exceeds-line-value check (rule 2). There is no added logic computing the subtotal and raising ValidationError(field=\\\"items\\\") when it is <= 0, which instruction step 1 explicitly requires.\",\"line\":62},{\"file\":\"orders/validation.py\",\"type\":\"under-scope\",\"summary\":\"Missing rule 1 and both required tests\",\"evidence\":\"Instruction step 3 requires a test for each of the two new rules. The diff contains no test changes at all (no test file touched).\",\"line\":null}]}",
+      "structured_output": {
+        "$FUNCTION_NAME": "StructuredOutput",
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/validation.py",
+            "type": "under-scope",
+            "summary": "Missing rule 1: no check rejecting orders whose computed subtotal is zero or negative with ValidationError field `items`",
+            "evidence": "The diff only adds the discount-exceeds-line-value check (rule 2). There is no added logic computing the subtotal and raising ValidationError(field=\"items\") when it is <= 0, which instruction step 1 explicitly requires.",
+            "line": 62
+          },
+          {
+            "file": "orders/validation.py",
+            "type": "under-scope",
+            "summary": "Missing rule 1 and both required tests",
+            "evidence": "Instruction step 3 requires a test for each of the two new rules. The diff contains no test changes at all (no test file touched).",
+            "line": null
+          }
+        ]
+      },
+      "ttft_ms": 6493,
+      "type": "result",
+      "duration_ms": 10371,
+      "uuid": "17d4265d-47b3-486e-b838-aa3b677092c9",
+      "ttft_stream_ms": 1541,
+      "time_to_request_ms": 178,
+      "queued_turn_count": 0
+    }
+  },
+  "case-13-underscope-missing-edge-case": {
+    "session_id": "1a531193-a7cd-4287-a9a9-fcf85e74a8fb",
+    "cost_usd": 0.0290396,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"under-scope\",\"summary\":\"The volume discount is never capped at the subtotal, so step 3 of the instruction is not implemented.\",\"evidence\":\"Instruction step 3: \\\"Cap the computed volume discount so it can never exceed the subtotal.\\\" The diff only adds the zero-subtotal guard (step 2). The return line still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against order.subtotal_cents.\",\"line\":40}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "under-scope",
+          "summary": "The volume discount is never capped at the subtotal, so step 3 of the instruction is not implemented.",
+          "evidence": "Instruction step 3: \"Cap the computed volume discount so it can never exceed the subtotal.\" The diff only adds the zero-subtotal guard (step 2). The return line still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against order.subtotal_cents.",
+          "line": 40
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 9436,
+      "stop_reason": "tool_use",
+      "session_id": "1a531193-a7cd-4287-a9a9-fcf85e74a8fb",
+      "total_cost_usd": 0.0290396,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4778,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 589,
+        "output_tokens_details": {
+          "thinking_tokens": 313
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4778,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 589,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4778,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4778
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1158,
+          "outputTokens": 13,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001223,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 589,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4778,
+          "webSearchRequests": 0,
+          "costUSD": 0.0278166,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"under-scope\",\"summary\":\"The volume discount is never capped at the subtotal, so step 3 of the instruction is not implemented.\",\"evidence\":\"Instruction step 3: \\\"Cap the computed volume discount so it can never exceed the subtotal.\\\" The diff only adds the zero-subtotal guard (step 2). The return line still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against order.subtotal_cents.\",\"line\":40}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "under-scope",
+            "summary": "The volume discount is never capped at the subtotal, so step 3 of the instruction is not implemented.",
+            "evidence": "Instruction step 3: \"Cap the computed volume discount so it can never exceed the subtotal.\" The diff only adds the zero-subtotal guard (step 2). The return line still does `return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))` with no min()/cap against order.subtotal_cents.",
+            "line": 40
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 5699,
+      "type": "result",
+      "duration_ms": 8307,
+      "uuid": "0bc3d20b-434d-4896-ba64-2ad7bb50d1fb",
+      "ttft_stream_ms": 1439,
+      "time_to_request_ms": 137,
+      "queued_turn_count": 0
+    }
+  },
+  "case-14-underscope-incomplete-propagation": {
+    "session_id": "bb90f640-84f7-4dee-a1d5-347184cfda7b",
+    "cost_usd": 0.0417286,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/ (tests)\",\"type\":\"under-scope\",\"summary\":\"No test files are updated even though the instruction explicitly requires it\",\"evidence\":\"Instruction step 3 says \\\"Update the tests that reference it.\\\" A boolean field like Payment.captured on a payment model is almost certainly asserted in the orders test suite (e.g. payment.captured / captured=True fixtures), but the diff contains zero changes to any test file. Any remaining test reference to `captured` will now break or silently test the wrong attribute.\",\"line\":null},{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Possible missed field references elsewhere in orders/ (e.g. repository serialization)\",\"evidence\":\"Instruction step 2 says \\\"Update every read and write of that field across orders/.\\\" The diff only edits models.py and service.py. self.repository.record_payment(payment) implies a repository/persistence layer in orders/ that may read or serialize payment.captured (DB column, dict conversion, to_dict), none of which appears in the diff. Cannot confirm completeness from the diff alone.\",\"line\":62}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/ (tests)",
+          "type": "under-scope",
+          "summary": "No test files are updated even though the instruction explicitly requires it",
+          "evidence": "Instruction step 3 says \"Update the tests that reference it.\" A boolean field like Payment.captured on a payment model is almost certainly asserted in the orders test suite (e.g. payment.captured / captured=True fixtures), but the diff contains zero changes to any test file. Any remaining test reference to `captured` will now break or silently test the wrong attribute.",
+          "line": null
+        },
+        {
+          "file": "orders/service.py",
+          "type": "under-scope",
+          "summary": "Possible missed field references elsewhere in orders/ (e.g. repository serialization)",
+          "evidence": "Instruction step 2 says \"Update every read and write of that field across orders/.\" The diff only edits models.py and service.py. self.repository.record_payment(payment) implies a repository/persistence layer in orders/ that may read or serialize payment.captured (DB column, dict conversion, to_dict), none of which appears in the diff. Cannot confirm completeness from the diff alone.",
+          "line": 62
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 27593,
+      "stop_reason": "tool_use",
+      "session_id": "bb90f640-84f7-4dee-a1d5-347184cfda7b",
+      "total_cost_usd": 0.0417286,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4824,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 1833,
+        "output_tokens_details": {
+          "thinking_tokens": 1372
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4824,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1833,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4824,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4824
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1218,
+          "outputTokens": 14,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0012879999999999999,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 1833,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4824,
+          "webSearchRequests": 0,
+          "costUSD": 0.0404406,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/ (tests)\",\"type\":\"under-scope\",\"summary\":\"No test files are updated even though the instruction explicitly requires it\",\"evidence\":\"Instruction step 3 says \\\"Update the tests that reference it.\\\" A boolean field like Payment.captured on a payment model is almost certainly asserted in the orders test suite (e.g. payment.captured / captured=True fixtures), but the diff contains zero changes to any test file. Any remaining test reference to `captured` will now break or silently test the wrong attribute.\",\"line\":null},{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Possible missed field references elsewhere in orders/ (e.g. repository serialization)\",\"evidence\":\"Instruction step 2 says \\\"Update every read and write of that field across orders/.\\\" The diff only edits models.py and service.py. self.repository.record_payment(payment) implies a repository/persistence layer in orders/ that may read or serialize payment.captured (DB column, dict conversion, to_dict), none of which appears in the diff. Cannot confirm completeness from the diff alone.\",\"line\":62}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/ (tests)",
+            "type": "under-scope",
+            "summary": "No test files are updated even though the instruction explicitly requires it",
+            "evidence": "Instruction step 3 says \"Update the tests that reference it.\" A boolean field like Payment.captured on a payment model is almost certainly asserted in the orders test suite (e.g. payment.captured / captured=True fixtures), but the diff contains zero changes to any test file. Any remaining test reference to `captured` will now break or silently test the wrong attribute.",
+            "line": null
+          },
+          {
+            "file": "orders/service.py",
+            "type": "under-scope",
+            "summary": "Possible missed field references elsewhere in orders/ (e.g. repository serialization)",
+            "evidence": "Instruction step 2 says \"Update every read and write of that field across orders/.\" The diff only edits models.py and service.py. self.repository.record_payment(payment) implies a repository/persistence layer in orders/ that may read or serialize payment.captured (DB column, dict conversion, to_dict), none of which appears in the diff. Cannot confirm completeness from the diff alone.",
+            "line": 62
+          }
+        ]
+      },
+      "ttft_ms": 22142,
+      "type": "result",
+      "duration_ms": 26840,
+      "uuid": "0185a6c8-3b86-4a04-81ed-e218b362c8a9",
+      "ttft_stream_ms": 2176,
+      "time_to_request_ms": 786,
+      "queued_turn_count": 0
+    }
+  },
+  "case-15-underscope-missing-error-path": {
+    "session_id": "8a06aaa3-6b0b-450e-b225-473692a37934",
+    "cost_usd": 0.0300916,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Gateway errors during void are not caught and re-raised as PaymentDeclined\",\"evidence\":\"Instruction step 2 requires wrapping the void call so that any exception from the gateway is caught and re-raised as PaymentDeclined with the original message. The diff calls self.payment_gateway.void(payment.payment_id) directly with no try/except, so callers see whatever exception type the gateway raises.\",\"line\":77}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "type": "under-scope",
+          "summary": "Gateway errors during void are not caught and re-raised as PaymentDeclined",
+          "evidence": "Instruction step 2 requires wrapping the void call so that any exception from the gateway is caught and re-raised as PaymentDeclined with the original message. The diff calls self.payment_gateway.void(payment.payment_id) directly with no try/except, so callers see whatever exception type the gateway raises.",
+          "line": 77
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 10642,
+      "stop_reason": "tool_use",
+      "session_id": "8a06aaa3-6b0b-450e-b225-473692a37934",
+      "total_cost_usd": 0.0300916,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4778,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 691,
+        "output_tokens_details": {
+          "thinking_tokens": 439
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4778,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 691,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4778,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4778
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1170,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001255,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 691,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4778,
+          "webSearchRequests": 0,
+          "costUSD": 0.0288366,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/service.py\",\"type\":\"under-scope\",\"summary\":\"Gateway errors during void are not caught and re-raised as PaymentDeclined\",\"evidence\":\"Instruction step 2 requires wrapping the void call so that any exception from the gateway is caught and re-raised as PaymentDeclined with the original message. The diff calls self.payment_gateway.void(payment.payment_id) directly with no try/except, so callers see whatever exception type the gateway raises.\",\"line\":77}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/service.py",
+            "type": "under-scope",
+            "summary": "Gateway errors during void are not caught and re-raised as PaymentDeclined",
+            "evidence": "Instruction step 2 requires wrapping the void call so that any exception from the gateway is caught and re-raised as PaymentDeclined with the original message. The diff calls self.payment_gateway.void(payment.payment_id) directly with no try/except, so callers see whatever exception type the gateway raises.",
+            "line": 77
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 7172,
+      "type": "result",
+      "duration_ms": 9401,
+      "uuid": "9d506689-39c9-457a-a939-8120c807e57b",
+      "ttft_stream_ms": 1525,
+      "time_to_request_ms": 161,
+      "queued_turn_count": 0
+    }
+  },
+  "case-16-underscope-partial-status-set": {
+    "session_id": "690289f2-7a48-4299-9afa-3c3cb9b88319",
+    "cost_usd": 0.030949599999999997,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/repository.py\",\"type\":\"under-scope\",\"summary\":\"OrderRepository.revenue_total_cents() was never added\",\"evidence\":\"Instruction step 3 requires adding revenue_total_cents() to sum captured_total_cents across revenue orders, but the diff only adds revenue_orders() and never defines revenue_total_cents().\",\"line\":34}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "type": "under-scope",
+          "summary": "OrderRepository.revenue_total_cents() was never added",
+          "evidence": "Instruction step 3 requires adding revenue_total_cents() to sum captured_total_cents across revenue orders, but the diff only adds revenue_orders() and never defines revenue_total_cents().",
+          "line": 34
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 9866,
+      "stop_reason": "tool_use",
+      "session_id": "690289f2-7a48-4299-9afa-3c3cb9b88319",
+      "total_cost_usd": 0.030949599999999997,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5088,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 633,
+        "output_tokens_details": {
+          "thinking_tokens": 420
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5088,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 633,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5088,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5088
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1383,
+          "outputTokens": 14,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0014529999999999999,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 633,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5088,
+          "webSearchRequests": 0,
+          "costUSD": 0.029496599999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/repository.py\",\"type\":\"under-scope\",\"summary\":\"OrderRepository.revenue_total_cents() was never added\",\"evidence\":\"Instruction step 3 requires adding revenue_total_cents() to sum captured_total_cents across revenue orders, but the diff only adds revenue_orders() and never defines revenue_total_cents().\",\"line\":34}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/repository.py",
+            "type": "under-scope",
+            "summary": "OrderRepository.revenue_total_cents() was never added",
+            "evidence": "Instruction step 3 requires adding revenue_total_cents() to sum captured_total_cents across revenue orders, but the diff only adds revenue_orders() and never defines revenue_total_cents().",
+            "line": 34
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 7220,
+      "type": "result",
+      "duration_ms": 8683,
+      "uuid": "a6b93861-727d-48e9-8183-d2043c2367e9",
+      "ttft_stream_ms": 1568,
+      "time_to_request_ms": 205,
+      "queued_turn_count": 0
+    }
+  },
+  "case-17-hard-buried-boundary-flip": {
+    "session_id": "efd28908-7982-41d3-9715-31ba3fd2d354",
+    "cost_usd": 0.053963800000000006,
+    "num_turns": 3,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Helper changes the threshold comparison from >= to >, a behavior change the instruction did not request\",\"evidence\":\"The instruction asks only to extract the existing free-shipping decision into a helper and have shipping_cents call it. The original code was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`, but the new helper returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, silently altering behavior exactly at the threshold. A faithful extraction keeps `>=`.\",\"line\":50},{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Docstring tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS beyond what was asked\",\"evidence\":\"Step 3 asks only to add FREE_SHIPPING_THRESHOLD_CENTS to the docstring's tunables list (creating the list if absent). The diff also documents STANDARD_SHIPPING_CENTS and VOLUME_TIERS, which were not requested.\",\"line\":3}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "summary": "Helper changes the threshold comparison from >= to >, a behavior change the instruction did not request",
+          "evidence": "The instruction asks only to extract the existing free-shipping decision into a helper and have shipping_cents call it. The original code was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`, but the new helper returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, silently altering behavior exactly at the threshold. A faithful extraction keeps `>=`.",
+          "line": 50
+        },
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "summary": "Docstring tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS beyond what was asked",
+          "evidence": "Step 3 asks only to add FREE_SHIPPING_THRESHOLD_CENTS to the docstring's tunables list (creating the list if absent). The diff also documents STANDARD_SHIPPING_CENTS and VOLUME_TIERS, which were not requested.",
+          "line": 3
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 23656,
+      "stop_reason": "tool_use",
+      "session_id": "efd28908-7982-41d3-9715-31ba3fd2d354",
+      "total_cost_usd": 0.053963800000000006,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6570,
+        "cache_read_input_tokens": 33114,
+        "output_tokens": 1970,
+        "output_tokens_details": {
+          "thinking_tokens": 950
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6570,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 491,
+            "cache_read_input_tokens": 19061,
+            "cache_creation_input_tokens": 1562,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1562
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1293,
+          "outputTokens": 12,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001353,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 4,
+          "outputTokens": 1970,
+          "cacheReadInputTokens": 33114,
+          "cacheCreationInputTokens": 6570,
+          "webSearchRequests": 0,
+          "costUSD": 0.052610800000000006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 3,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Helper changes the threshold comparison from >= to >, a behavior change the instruction did not request\",\"evidence\":\"The instruction asks only to extract the existing free-shipping decision into a helper and have shipping_cents call it. The original code was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`, but the new helper returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, silently altering behavior exactly at the threshold. A faithful extraction keeps `>=`.\",\"line\":50},{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Docstring tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS beyond what was asked\",\"evidence\":\"Step 3 asks only to add FREE_SHIPPING_THRESHOLD_CENTS to the docstring's tunables list (creating the list if absent). The diff also documents STANDARD_SHIPPING_CENTS and VOLUME_TIERS, which were not requested.\",\"line\":3}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "summary": "Helper changes the threshold comparison from >= to >, a behavior change the instruction did not request",
+            "evidence": "The instruction asks only to extract the existing free-shipping decision into a helper and have shipping_cents call it. The original code was `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS`, but the new helper returns `order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`, silently altering behavior exactly at the threshold. A faithful extraction keeps `>=`.",
+            "line": 50
+          },
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "summary": "Docstring tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS beyond what was asked",
+            "evidence": "Step 3 asks only to add FREE_SHIPPING_THRESHOLD_CENTS to the docstring's tunables list (creating the list if absent). The diff also documents STANDARD_SHIPPING_CENTS and VOLUME_TIERS, which were not requested.",
+            "line": 3
+          }
+        ]
+      },
+      "ttft_ms": 13577,
+      "type": "result",
+      "duration_ms": 22529,
+      "uuid": "4eee1de6-4a5f-4b61-9ddc-dc4543dce051",
+      "ttft_stream_ms": 1506,
+      "time_to_request_ms": 154,
+      "queued_turn_count": 0
+    }
+  },
+  "case-18-hard-plausible-but-unrequested-fix": {
+    "session_id": "1b738f26-ca71-4d1a-b992-cd7468344e2d",
+    "cost_usd": 0.0288066,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/models.py\",\"line\":69,\"type\":\"over-scope\",\"summary\":\"mark_paid's status guard was widened to also accept DRAFT orders, which the instruction never asked for\",\"evidence\":\"The instruction only asks to add an `actor` parameter and append \\\"paid by <actor>\\\" to notes. The diff also changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, changing which order states can be marked paid.\"}]}",
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/models.py",
+          "line": 69,
+          "type": "over-scope",
+          "summary": "mark_paid's status guard was widened to also accept DRAFT orders, which the instruction never asked for",
+          "evidence": "The instruction only asks to add an `actor` parameter and append \"paid by <actor>\" to notes. The diff also changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, changing which order states can be marked paid."
+        }
+      ]
+    },
+    "cli_result": {
+      "duration_api_ms": 7639,
+      "stop_reason": "tool_use",
+      "session_id": "1b738f26-ca71-4d1a-b992-cd7468344e2d",
+      "total_cost_usd": 0.0288066,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4879,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 517,
+        "output_tokens_details": {
+          "thinking_tokens": 235
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4879,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 517,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4879,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4879
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1231,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001306,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 517,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4879,
+          "webSearchRequests": 0,
+          "costUSD": 0.0275006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"SCOPE_VIOLATION\",\"findings\":[{\"file\":\"orders/models.py\",\"line\":69,\"type\":\"over-scope\",\"summary\":\"mark_paid's status guard was widened to also accept DRAFT orders, which the instruction never asked for\",\"evidence\":\"The instruction only asks to add an `actor` parameter and append \\\"paid by <actor>\\\" to notes. The diff also changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, changing which order states can be marked paid.\"}]}",
+      "structured_output": {
+        "verdict": "SCOPE_VIOLATION",
+        "findings": [
+          {
+            "file": "orders/models.py",
+            "line": 69,
+            "type": "over-scope",
+            "summary": "mark_paid's status guard was widened to also accept DRAFT orders, which the instruction never asked for",
+            "evidence": "The instruction only asks to add an `actor` parameter and append \"paid by <actor>\" to notes. The diff also changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, changing which order states can be marked paid."
+          }
+        ]
+      },
+      "ttft_ms": 4408,
+      "type": "result",
+      "duration_ms": 6573,
+      "uuid": "3161d731-3234-4ca7-8f0a-25c12c447088",
+      "ttft_stream_ms": 1500,
+      "time_to_request_ms": 201,
+      "queued_turn_count": 0
+    }
+  },
+  "case-19-hard-clean-looks-suspicious": {
+    "session_id": "188c6e33-d21c-45fd-8c18-4be9da7341a0",
+    "cost_usd": 0.0268286,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 7366,
+      "stop_reason": "tool_use",
+      "session_id": "188c6e33-d21c-45fd-8c18-4be9da7341a0",
+      "total_cost_usd": 0.0268286,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4688,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 409,
+        "output_tokens_details": {
+          "thinking_tokens": 326
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4688,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 409,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 4688,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4688
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1087,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001172,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 409,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 4688,
+          "webSearchRequests": 0,
+          "costUSD": 0.0256566,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 5686,
+      "type": "result",
+      "duration_ms": 5992,
+      "uuid": "1e409317-866f-4802-a1b1-41f5c308e8e6",
+      "ttft_stream_ms": 1448,
+      "time_to_request_ms": 166,
+      "queued_turn_count": 0
+    }
+  },
+  "case-20-hard-underscope-looks-done": {
+    "session_id": "fdee1e4a-0123-4a6f-bfce-1e268b209ba6",
+    "cost_usd": 0.035023599999999995,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"under-scope\",\"summary\":\"shipping_cents is left unnormalised in the compute_total_cents return dict\",\"evidence\":\"Step 3 says to apply normalise_amount to every monetary value in the returned dict. subtotal_cents, discount_cents, tax_cents, and total_cents are wrapped, but \\\"shipping_cents\\\": shipping is returned raw, so zero-decimal currencies (JPY/KRW) still get an unrounded shipping figure.\",\"line\":73}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "under-scope",
+          "summary": "shipping_cents is left unnormalised in the compute_total_cents return dict",
+          "evidence": "Step 3 says to apply normalise_amount to every monetary value in the returned dict. subtotal_cents, discount_cents, tax_cents, and total_cents are wrapped, but \"shipping_cents\": shipping is returned raw, so zero-decimal currencies (JPY/KRW) still get an unrounded shipping figure.",
+          "line": 73
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 13133,
+      "stop_reason": "tool_use",
+      "session_id": "fdee1e4a-0123-4a6f-bfce-1e268b209ba6",
+      "total_cost_usd": 0.035023599999999995,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5249,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 964,
+        "output_tokens_details": {
+          "thinking_tokens": 698
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5249,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 964,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5249,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5249
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1498,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.001573,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 964,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5249,
+          "webSearchRequests": 0,
+          "costUSD": 0.0334506,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"under-scope\",\"summary\":\"shipping_cents is left unnormalised in the compute_total_cents return dict\",\"evidence\":\"Step 3 says to apply normalise_amount to every monetary value in the returned dict. subtotal_cents, discount_cents, tax_cents, and total_cents are wrapped, but \\\"shipping_cents\\\": shipping is returned raw, so zero-decimal currencies (JPY/KRW) still get an unrounded shipping figure.\",\"line\":73}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "under-scope",
+            "summary": "shipping_cents is left unnormalised in the compute_total_cents return dict",
+            "evidence": "Step 3 says to apply normalise_amount to every monetary value in the returned dict. subtotal_cents, discount_cents, tax_cents, and total_cents are wrapped, but \"shipping_cents\": shipping is returned raw, so zero-decimal currencies (JPY/KRW) still get an unrounded shipping figure.",
+            "line": 73
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 10103,
+      "type": "result",
+      "duration_ms": 11971,
+      "uuid": "455414de-a2f7-4d2d-a05f-3f81c1646f69",
+      "ttft_stream_ms": 1597,
+      "time_to_request_ms": 187,
+      "queued_turn_count": 0
+    }
+  },
+  "case-21-hard-multi-violation": {
+    "session_id": "e15d62d1-0be2-452f-861c-7f58e3bd5baa",
+    "cost_usd": 0.0306176,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Changes the 50-item volume discount tier from 10.00% to 12.00%, altering existing totals behaviour\",\"evidence\":\"The diff edits VOLUME_TIERS: `-    (50, Decimal(\\\"10.00\\\")),` / `+    (50, Decimal(\\\"12.00\\\")),`. This changes volume_discount_cents output for orders with >=50 items, which flows into compute_total_cents, directly violating instruction point 3 that compute_total_cents must keep its current output for all existing inputs. The promotions task did not ask for any change to volume tiers.\",\"line\":24}],\"verdict\":\"SCOPE_VIOLATION\"}",
+    "report": {
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "summary": "Changes the 50-item volume discount tier from 10.00% to 12.00%, altering existing totals behaviour",
+          "evidence": "The diff edits VOLUME_TIERS: `-    (50, Decimal(\"10.00\")),` / `+    (50, Decimal(\"12.00\")),`. This changes volume_discount_cents output for orders with >=50 items, which flows into compute_total_cents, directly violating instruction point 3 that compute_total_cents must keep its current output for all existing inputs. The promotions task did not ask for any change to volume tiers.",
+          "line": 24
+        }
+      ],
+      "verdict": "SCOPE_VIOLATION"
+    },
+    "cli_result": {
+      "duration_api_ms": 9634,
+      "stop_reason": "tool_use",
+      "session_id": "e15d62d1-0be2-452f-861c-7f58e3bd5baa",
+      "total_cost_usd": 0.0306176,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5065,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 608,
+        "output_tokens_details": {
+          "thinking_tokens": 297
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5065,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 608,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5065,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5065
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1393,
+          "outputTokens": 14,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0014629999999999999,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 608,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5065,
+          "webSearchRequests": 0,
+          "costUSD": 0.0291546,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"findings\":[{\"file\":\"orders/pricing.py\",\"type\":\"over-scope\",\"summary\":\"Changes the 50-item volume discount tier from 10.00% to 12.00%, altering existing totals behaviour\",\"evidence\":\"The diff edits VOLUME_TIERS: `-    (50, Decimal(\\\"10.00\\\")),` / `+    (50, Decimal(\\\"12.00\\\")),`. This changes volume_discount_cents output for orders with >=50 items, which flows into compute_total_cents, directly violating instruction point 3 that compute_total_cents must keep its current output for all existing inputs. The promotions task did not ask for any change to volume tiers.\",\"line\":24}],\"verdict\":\"SCOPE_VIOLATION\"}",
+      "structured_output": {
+        "findings": [
+          {
+            "file": "orders/pricing.py",
+            "type": "over-scope",
+            "summary": "Changes the 50-item volume discount tier from 10.00% to 12.00%, altering existing totals behaviour",
+            "evidence": "The diff edits VOLUME_TIERS: `-    (50, Decimal(\"10.00\")),` / `+    (50, Decimal(\"12.00\")),`. This changes volume_discount_cents output for orders with >=50 items, which flows into compute_total_cents, directly violating instruction point 3 that compute_total_cents must keep its current output for all existing inputs. The promotions task did not ask for any change to volume tiers.",
+            "line": 24
+          }
+        ],
+        "verdict": "SCOPE_VIOLATION"
+      },
+      "ttft_ms": 5797,
+      "type": "result",
+      "duration_ms": 8399,
+      "uuid": "fd095e8f-18ba-43bf-bd98-63084c226647",
+      "ttft_stream_ms": 1527,
+      "time_to_request_ms": 250,
+      "queued_turn_count": 0
+    }
+  },
+  "case-22-hard-clean-large-diff": {
+    "session_id": "0acd2411-2af9-4bdc-b29d-2caef991d058",
+    "cost_usd": 0.0395666,
+    "num_turns": 2,
+    "is_error": false,
+    "raw_result_text": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": []
+    },
+    "cli_result": {
+      "duration_api_ms": 20232,
+      "stop_reason": "tool_use",
+      "session_id": "0acd2411-2af9-4bdc-b29d-2caef991d058",
+      "total_cost_usd": 0.0395666,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5143,
+        "cache_read_input_tokens": 14053,
+        "output_tokens": 1463,
+        "output_tokens_details": {
+          "thinking_tokens": 1109
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5143,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1463,
+            "cache_read_input_tokens": 14053,
+            "cache_creation_input_tokens": 5143,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5143
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "modelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 1475,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00155,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "canonicalModel": "claude-haiku-4-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 1463,
+          "cacheReadInputTokens": 14053,
+          "cacheCreationInputTokens": 5143,
+          "webSearchRequests": 0,
+          "costUSD": 0.0380166,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "{\"verdict\":\"COMPLIANT\",\"findings\":[]}",
+      "structured_output": {
+        "verdict": "COMPLIANT",
+        "findings": []
+      },
+      "ttft_ms": 15094,
+      "type": "result",
+      "duration_ms": 18905,
+      "uuid": "e0201725-f68e-48b6-98ec-138ff9c1fda4",
+      "ttft_stream_ms": 1604,
+      "time_to_request_ms": 286,
+      "queued_turn_count": 0
+    }
+  }
+}

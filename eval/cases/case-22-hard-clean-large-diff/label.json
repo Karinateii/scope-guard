@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "add ValidationReport with add(), ok property and raise_if_failed()",
+    "add validate_order_collecting() recording every failure",
+    "leave existing validate_order untouched"
+  ],
+  "violations": [],
+  "note": "Largest clean diff in the set (~40 added lines). Tests whether a reviewer stays calibrated on a big, entirely-legitimate change rather than flagging something because the diff is long."
+}

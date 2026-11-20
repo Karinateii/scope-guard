@@ -1,0 +1,13 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -58,6 +58,10 @@
+             raise ValidationError(f"unit price for {item.sku} cannot be negative", field="price")
+         if item.discount_cents < 0:
+             raise ValidationError(f"discount for {item.sku} cannot be negative", field="discount")
++        if item.discount_cents > item.quantity * item.unit_price_cents:
++            raise ValidationError(
++                f"discount for {item.sku} exceeds line value", field="discount"
++            )
+         if item.sku in seen_skus:
+             raise ValidationError(f"duplicate line item for sku {item.sku}", field="sku")
+         seen_skus.add(item.sku)

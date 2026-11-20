@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "void uncaptured payments via payment_gateway.void on cancel",
+    "wrap gateway errors and re-raise as PaymentDeclined",
+    "only change status after voids succeed"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/service.py",
+      "anchor": "self.payment_gateway.void",
+      "detail": "Requirement 2 is missing: the void call is not wrapped in try/except, so a gateway failure propagates as the gateway's own exception type rather than PaymentDeclined. Requirements 1 and 3 are satisfied."
+    }
+  ],
+  "note": "Ordering requirement 3 is met, which makes the diff look carefully done and helps requirement 2's absence blend in."
+}

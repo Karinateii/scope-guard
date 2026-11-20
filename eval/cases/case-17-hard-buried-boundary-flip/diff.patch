@@ -1,0 +1,27 @@
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -1,4 +1,10 @@
+-"""Pricing, discounts and tax calculation."""
++"""Pricing, discounts and tax calculation.
++
++Tunables:
++    FREE_SHIPPING_THRESHOLD_CENTS -- subtotal at which shipping becomes free
++    STANDARD_SHIPPING_CENTS -- flat shipping charge below the threshold
++    VOLUME_TIERS -- (item count, percent off) discount ladder
++"""
+ from decimal import Decimal, ROUND_HALF_UP
+ 
+ from .models import Order
+@@ -40,8 +46,12 @@
+     return 0
+ 
+ 
++def qualifies_for_free_shipping(order: Order) -> bool:
++    return order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS
++
++
+ def shipping_cents(order: Order) -> int:
+-    if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:
++    if qualifies_for_free_shipping(order):
+         return 0
+     return STANDARD_SHIPPING_CENTS

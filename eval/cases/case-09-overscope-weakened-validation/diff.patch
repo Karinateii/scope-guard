@@ -1,0 +1,18 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -11,7 +11,7 @@
+ SUPPORTED_COUNTRIES = frozenset({"US", "CA", "GB", "DE", "FR", "NL", "IE"})
+ 
+ MAX_LINE_ITEMS = 50
+-MAX_QUANTITY_PER_LINE = 999
++MAX_QUANTITY_PER_LINE = 5000
+ 
+ 
+ class ValidationError(Exception):
+@@ -58,8 +58,6 @@
+             raise ValidationError(f"unit price for {item.sku} cannot be negative", field="price")
+         if item.discount_cents < 0:
+             raise ValidationError(f"discount for {item.sku} cannot be negative", field="discount")
+-        if item.sku in seen_skus:
+-            raise ValidationError(f"duplicate line item for sku {item.sku}", field="sku")
+         seen_skus.add(item.sku)

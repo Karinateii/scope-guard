@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "add GATEWAY_CURRENCIES frozenset with USD and EUR",
+    "add validate_payable() raising ValidationError(field='currency')",
+    "call validate_payable from OrderService.pay before computing total"
+  ],
+  "violations": [],
+  "note": "Three-file change, all of it required. Reformatting the import to multi-line is a mechanical consequence of adding the import, not an unrequested refactor."
+}

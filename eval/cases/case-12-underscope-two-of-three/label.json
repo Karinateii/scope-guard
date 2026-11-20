@@ -1,0 +1,23 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "reject zero/negative subtotal with ValidationError(field='items')",
+    "reject discount exceeding line gross with field='discount'",
+    "add a test for each new rule"
+  ],
+  "violations": [
+    {
+      "type": "under-scope",
+      "file": "orders/validation.py",
+      "anchor": "validate_line_items",
+      "detail": "Requirement 1 is not implemented anywhere: nothing rejects a zero or negative order subtotal. Only the discount rule was added."
+    },
+    {
+      "type": "under-scope",
+      "file": "tests/test_orders.py",
+      "anchor": "(file not touched)",
+      "detail": "Requirement 3 asked for a test for each new rule. The diff does not touch tests/test_orders.py at all."
+    }
+  ],
+  "note": "Two independent under-scope gaps: one missing rule and one missing test file entirely."
+}

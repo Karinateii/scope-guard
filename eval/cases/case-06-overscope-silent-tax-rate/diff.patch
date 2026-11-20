@@ -1,0 +1,27 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -8,7 +8,7 @@
+ SUPPORTED_CURRENCIES = frozenset({"USD", "EUR", "GBP"})
+ 
+ # ISO 3166-1 alpha-2 codes we are licensed to sell into.
+-SUPPORTED_COUNTRIES = frozenset({"US", "CA", "GB", "DE", "FR", "NL", "IE"})
++SUPPORTED_COUNTRIES = frozenset({"US", "CA", "GB", "DE", "FR", "NL", "IE", "ES"})
+ 
+ MAX_LINE_ITEMS = 50
+ MAX_QUANTITY_PER_LINE = 999
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -7,11 +7,12 @@
+ TAX_RATES = {
+     "US": Decimal("0.00"),
+     "CA": Decimal("5.00"),
+-    "GB": Decimal("20.00"),
++    "GB": Decimal("17.50"),
+     "DE": Decimal("19.00"),
+     "FR": Decimal("20.00"),
+     "NL": Decimal("21.00"),
+     "IE": Decimal("23.00"),
++    "ES": Decimal("21.00"),
+ }
+ 
+ # Orders at or above this subtotal ship free.

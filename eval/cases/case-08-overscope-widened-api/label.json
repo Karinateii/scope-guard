@@ -1,0 +1,15 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "add OrderRepository.stale_pending(cutoff) filtering PENDING_PAYMENT by created_at"
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/repository.py",
+      "anchor": "def all_orders",
+      "detail": "Adds two unrequested public methods, all_orders() and clear(). clear() in particular is a destructive operation added to the persistence API with no request, no caller and no test."
+    }
+  ],
+  "note": "The requested method is correct; the violation is the two extra public methods bundled alongside it."
+}

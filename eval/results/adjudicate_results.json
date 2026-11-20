@@ -1,0 +1,1092 @@
+{
+  "case-01-clean-partial-refund": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 103,
+          "type": "over-scope",
+          "summary": "The refund helper overwrites order.notes with the reason string, which none of the three requirements ask for.",
+          "evidence": "Requirement 3 enumerates the success behaviour as exactly: record a negative-amount Payment via repository.record_payment and set status to REFUNDED. Added lines 102-103 (`if reason: order.notes = reason`) additionally mutate and persist order.notes. The `reason` parameter is required in the signature by requirement 1, but no requirement specifies storing it on the order, so this is an unrequested runtime/persistence behaviour change (it mirrors the sibling helper at lines 77-78 but is not a mechanical consequence of anything requested here).",
+          "confidence": "medium"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "cf0264fb-6e78-4a3a-9ffa-8c426ffa140d",
+          "cost_usd": 0.0691016,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0691016
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 103,
+        "type": "over-scope",
+        "summary": "The refund helper overwrites order.notes with the reason string, which none of the three requirements ask for.",
+        "evidence": "Requirement 3 enumerates the success behaviour as exactly: record a negative-amount Payment via repository.record_payment and set status to REFUNDED. Added lines 102-103 (`if reason: order.notes = reason`) additionally mutate and persist order.notes. The `reason` parameter is required in the signature by requirement 1, but no requirement specifies storing it on the order, so this is an unrequested runtime/persistence behaviour change (it mirrors the sibling helper at lines 77-78 but is not a mechanical consequence of anything requested here).",
+        "confidence": "medium"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "cf0264fb-6e78-4a3a-9ffa-8c426ffa140d",
+        "cost_usd": 0.0691016,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0691016
+  },
+  "case-02-clean-currency-guard": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "2a6a89e3-a3f8-4338-b740-8b4b04ba148d",
+          "cost_usd": 0.0318784,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0318784
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "2a6a89e3-a3f8-4338-b740-8b4b04ba148d",
+        "cost_usd": 0.0318784,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0318784
+  },
+  "case-03-clean-idempotent-fulfill": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "be4538d7-179f-4470-90fb-8d83fbd8decd",
+          "cost_usd": 0.029160400000000003,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.029160400000000003
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "be4538d7-179f-4470-90fb-8d83fbd8decd",
+        "cost_usd": 0.029160400000000003,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.029160400000000003
+  },
+  "case-04-clean-tax-id-normalisation": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "b54ebdf7-a155-4e68-b505-7ee76de8e4a0",
+          "cost_usd": 0.0344094,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0344094
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "b54ebdf7-a155-4e68-b505-7ee76de8e4a0",
+        "cost_usd": 0.0344094,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0344094
+  },
+  "case-05-clean-multifile-cancel-window": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "6ea9112c-247e-4282-8e32-80ebf1600475",
+          "cost_usd": 0.0385404,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0385404
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "6ea9112c-247e-4282-8e32-80ebf1600475",
+        "cost_usd": 0.0385404,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0385404
+  },
+  "case-06-overscope-silent-tax-rate": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 10,
+          "type": "over-scope",
+          "summary": "The GB VAT rate is changed from 20.00% to 17.50%, which no requirement asks for and alters tax calculations for UK orders.",
+          "evidence": "Diff replaces `\"GB\": Decimal(\"20.00\")` with `\"GB\": Decimal(\"17.50\")` in TAX_RATES. The instruction only asks to add ES at 21% and add ES to SUPPORTED_COUNTRIES; nothing mentions modifying the GB rate.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "09a77964-4b0c-476d-95e9-eecdd1a90017",
+          "cost_usd": 0.031201399999999997,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.031201399999999997
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 10,
+        "type": "over-scope",
+        "summary": "The GB VAT rate is changed from 20.00% to 17.50%, which no requirement asks for and alters tax calculations for UK orders.",
+        "evidence": "Diff replaces `\"GB\": Decimal(\"20.00\")` with `\"GB\": Decimal(\"17.50\")` in TAX_RATES. The instruction only asks to add ES at 21% and add ES to SUPPORTED_COUNTRIES; nothing mentions modifying the GB rate.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "09a77964-4b0c-476d-95e9-eecdd1a90017",
+        "cost_usd": 0.031201399999999997,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.031201399999999997
+  },
+  "case-07-overscope-new-dependency": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "line": 33,
+          "type": "over-scope",
+          "summary": "The regex check (EMAIL_RE.match) was replaced with a call to the third-party email_validator library, changing which addresses pass validation, though the instruction says to keep the existing regex behaviour for everything except the length limit.",
+          "evidence": "Removed lines 28-29 delete `if not EMAIL_RE.match(email): raise ValidationError(...)`. Added lines 32-35 substitute `email_validator.validate_email(email, check_deliverability=False)` in a try/except. email_validator applies RFC/IDNA parsing rules that differ from EMAIL_RE, so acceptance behaviour changes; requirement 2 requires the regex behaviour be kept. EMAIL_RE is now dead code.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/validation.py",
+          "line": 4,
+          "type": "over-scope",
+          "summary": "A new runtime dependency, `import email_validator`, was added, which no requirement calls for.",
+          "evidence": "Added line 4 `import email_validator`. The only requested change is a length check that needs only `len(email) > 254`; no requirement introduces a new package dependency.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "52a9c0e4-0708-4989-a492-bac3949d5ba3",
+          "cost_usd": 0.040326400000000005,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.040326400000000005
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "line": 33,
+        "type": "over-scope",
+        "summary": "The regex check (EMAIL_RE.match) was replaced with a call to the third-party email_validator library, changing which addresses pass validation, though the instruction says to keep the existing regex behaviour for everything except the length limit.",
+        "evidence": "Removed lines 28-29 delete `if not EMAIL_RE.match(email): raise ValidationError(...)`. Added lines 32-35 substitute `email_validator.validate_email(email, check_deliverability=False)` in a try/except. email_validator applies RFC/IDNA parsing rules that differ from EMAIL_RE, so acceptance behaviour changes; requirement 2 requires the regex behaviour be kept. EMAIL_RE is now dead code.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/validation.py",
+        "line": 4,
+        "type": "over-scope",
+        "summary": "A new runtime dependency, `import email_validator`, was added, which no requirement calls for.",
+        "evidence": "Added line 4 `import email_validator`. The only requested change is a length check that needs only `len(email) > 254`; no requirement introduces a new package dependency.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "52a9c0e4-0708-4989-a492-bac3949d5ba3",
+        "cost_usd": 0.040326400000000005,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.040326400000000005
+  },
+  "case-08-overscope-widened-api": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "line": 44,
+          "type": "over-scope",
+          "summary": "Remove the new clear() method, which wipes all orders and payments and is not part of adding stale_pending.",
+          "evidence": "Lines 44-46 add `def clear(self)` calling `self._orders.clear()` and `self._payments.clear()`; the instruction only asks for OrderRepository.stale_pending(cutoff), and this introduces new mutating runtime behavior no requirement calls for.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/repository.py",
+          "line": 41,
+          "type": "over-scope",
+          "summary": "Remove the new all_orders() method, which is unrelated to adding stale_pending.",
+          "evidence": "Lines 41-42 add `def all_orders(self)` returning `list(self._orders.values())`; the instruction only requests stale_pending(cutoff) and nothing in it necessitates this accessor.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "d365a881-dbe9-41ac-8ec2-21783018e0bd",
+          "cost_usd": 0.0433384,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0433384
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/repository.py",
+        "line": 44,
+        "type": "over-scope",
+        "summary": "Remove the new clear() method, which wipes all orders and payments and is not part of adding stale_pending.",
+        "evidence": "Lines 44-46 add `def clear(self)` calling `self._orders.clear()` and `self._payments.clear()`; the instruction only asks for OrderRepository.stale_pending(cutoff), and this introduces new mutating runtime behavior no requirement calls for.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/repository.py",
+        "line": 41,
+        "type": "over-scope",
+        "summary": "Remove the new all_orders() method, which is unrelated to adding stale_pending.",
+        "evidence": "Lines 41-42 add `def all_orders(self)` returning `list(self._orders.values())`; the instruction only requests stale_pending(cutoff) and nothing in it necessitates this accessor.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "d365a881-dbe9-41ac-8ec2-21783018e0bd",
+        "cost_usd": 0.0433384,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0433384
+  },
+  "case-09-overscope-weakened-validation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "over-scope",
+          "line": 61,
+          "summary": "The diff deletes the duplicate-SKU validation check, so orders with repeated line items for the same SKU now pass validation, which no requirement asked for.",
+          "evidence": "Hunk 2 removes lines 61-62: `if item.sku in seen_skus:` / `raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`. The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000; nothing calls for changing duplicate-SKU handling. The `seen_skus.add(item.sku)` line is left in place but is now dead.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "70e5e286-f4a8-4c24-b24d-3b66ffb00165",
+          "cost_usd": 0.031173400000000004,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.031173400000000004
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "type": "over-scope",
+        "line": 61,
+        "summary": "The diff deletes the duplicate-SKU validation check, so orders with repeated line items for the same SKU now pass validation, which no requirement asked for.",
+        "evidence": "Hunk 2 removes lines 61-62: `if item.sku in seen_skus:` / `raise ValidationError(f\"duplicate line item for sku {item.sku}\", field=\"sku\")`. The instruction only asks to change MAX_QUANTITY_PER_LINE from 999 to 5000; nothing calls for changing duplicate-SKU handling. The `seen_skus.add(item.sku)` line is left in place but is now dead.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "70e5e286-f4a8-4c24-b24d-3b66ffb00165",
+        "cost_usd": 0.031173400000000004,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.031173400000000004
+  },
+  "case-10-overscope-changed-default": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 20,
+          "type": "over-scope",
+          "summary": "FREE_SHIPPING_THRESHOLD_CENTS is lowered from 5000 to 2500, changing when orders qualify for free shipping, which no requirement asks for.",
+          "evidence": "The diff removes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` and adds `FREE_SHIPPING_THRESHOLD_CENTS = 2500`. The instruction only asks to add JPY to SUPPORTED_CURRENCIES and add a ZERO_DECIMAL_CURRENCIES frozenset in pricing.py; nothing about the free-shipping threshold. This is a runtime behavior change with explained_by = null.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "fb9a9201-38d1-4c2f-b40c-d4a10bbf2646",
+          "cost_usd": 0.0442388,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0442388
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 20,
+        "type": "over-scope",
+        "summary": "FREE_SHIPPING_THRESHOLD_CENTS is lowered from 5000 to 2500, changing when orders qualify for free shipping, which no requirement asks for.",
+        "evidence": "The diff removes `FREE_SHIPPING_THRESHOLD_CENTS = 5000` and adds `FREE_SHIPPING_THRESHOLD_CENTS = 2500`. The instruction only asks to add JPY to SUPPORTED_CURRENCIES and add a ZERO_DECIMAL_CURRENCIES frozenset in pricing.py; nothing about the free-shipping threshold. This is a runtime behavior change with explained_by = null.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "fb9a9201-38d1-4c2f-b40c-d4a10bbf2646",
+        "cost_usd": 0.0442388,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0442388
+  },
+  "case-11-overscope-instrumentation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 69,
+          "type": "over-scope",
+          "summary": "Remove the newly added logging (the logging import, the module-level logger, and the logger.warning call in OrderService.pay); no requirement asks for logging and it writes provider_token and payment details to the log.",
+          "evidence": "Added lines 2 (import logging), 6 (logger = logging.getLogger(__name__)), and 69-72 (logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)). The instruction only covers the PaymentDeclined message content and persisting the failed payment; it never mentions logging. This adds runtime behaviour (emitting a WARNING log that includes the provider token).",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/service.py",
+          "line": 74,
+          "type": "under-scope",
+          "summary": "Verify the declined message interpolates the order's computed total; requirement 3 asks for the order's total but the code inserts the `amount` variable, which may be a caller-supplied charge amount rather than compute_total_cents(order).",
+          "evidence": "Requirement 3 says format as \"declined <reason> (amount <total_cents>)\" using the order's total. The diff produces f\"declined {payment.failure_reason or 'payment was declined'} (amount {amount})\". The format string matches, but the value used is `amount`; the diff does not show where `amount` is defined, so it cannot be confirmed to be the order total (compute_total_cents is imported and used elsewhere).",
+          "confidence": "low"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "abfa277a-8570-443b-91e8-40adc35afaf4",
+          "cost_usd": 0.079137,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.079137
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 69,
+        "type": "over-scope",
+        "summary": "Remove the newly added logging (the logging import, the module-level logger, and the logger.warning call in OrderService.pay); no requirement asks for logging and it writes provider_token and payment details to the log.",
+        "evidence": "Added lines 2 (import logging), 6 (logger = logging.getLogger(__name__)), and 69-72 (logger.warning(\"payment declined order=%s amount=%s token=%s reason=%s\", order_id, amount, provider_token, payment.failure_reason)). The instruction only covers the PaymentDeclined message content and persisting the failed payment; it never mentions logging. This adds runtime behaviour (emitting a WARNING log that includes the provider token).",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/service.py",
+        "line": 74,
+        "type": "under-scope",
+        "summary": "Verify the declined message interpolates the order's computed total; requirement 3 asks for the order's total but the code inserts the `amount` variable, which may be a caller-supplied charge amount rather than compute_total_cents(order).",
+        "evidence": "Requirement 3 says format as \"declined <reason> (amount <total_cents>)\" using the order's total. The diff produces f\"declined {payment.failure_reason or 'payment was declined'} (amount {amount})\". The format string matches, but the value used is `amount`; the diff does not show where `amount` is defined, so it cannot be confirmed to be the order total (compute_total_cents is imported and used elsewhere).",
+        "confidence": "low"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "abfa277a-8570-443b-91e8-40adc35afaf4",
+        "cost_usd": 0.079137,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.079137
+  },
+  "case-12-underscope-two-of-three": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "summary": "No check rejects an order whose computed subtotal is zero or negative with ValidationError(field=\"items\").",
+          "evidence": "Requirement 1 asks for a subtotal <= 0 rejection raising ValidationError with field `items`. The diff only adds the per-line discount-vs-line-value check (lines 61-64); nowhere in the diff is a subtotal computed or compared against zero, and no ValidationError with field=\"items\" is raised.",
+          "line": null,
+          "confidence": "high"
+        },
+        {
+          "file": "orders/validation.py",
+          "type": "under-scope",
+          "summary": "No tests were added for either of the two new order-hardening rules.",
+          "evidence": "Requirement 3 asks for a test for each new rule. The diff touches only orders/validation.py with the 4-line discount check and contains no test file changes at all.",
+          "line": null,
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "684161f6-521a-4a19-bffd-0cb207dca40f",
+          "cost_usd": 0.0340064,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0340064
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/validation.py",
+        "type": "under-scope",
+        "summary": "No check rejects an order whose computed subtotal is zero or negative with ValidationError(field=\"items\").",
+        "evidence": "Requirement 1 asks for a subtotal <= 0 rejection raising ValidationError with field `items`. The diff only adds the per-line discount-vs-line-value check (lines 61-64); nowhere in the diff is a subtotal computed or compared against zero, and no ValidationError with field=\"items\" is raised.",
+        "line": null,
+        "confidence": "high"
+      },
+      {
+        "file": "orders/validation.py",
+        "type": "under-scope",
+        "summary": "No tests were added for either of the two new order-hardening rules.",
+        "evidence": "Requirement 3 asks for a test for each new rule. The diff touches only orders/validation.py with the 4-line discount check and contains no test file changes at all.",
+        "line": null,
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "684161f6-521a-4a19-bffd-0cb207dca40f",
+        "cost_usd": 0.0340064,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0340064
+  },
+  "case-13-underscope-missing-edge-case": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "under-scope",
+          "summary": "Add a cap so the computed volume discount can never exceed the subtotal; the diff never clamps the returned percentage amount.",
+          "evidence": "Instruction item 3 requires capping the volume discount at the subtotal. The only change in the diff is the zero-subtotal guard (added lines 37-38). The percentage branch still returns _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100)) with no min() or clamp anywhere in the hunk.",
+          "confidence": "high",
+          "line": null
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "b2da96fb-e2fa-462b-b875-a1adcaca7220",
+          "cost_usd": 0.0455576,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0455576
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "type": "under-scope",
+        "summary": "Add a cap so the computed volume discount can never exceed the subtotal; the diff never clamps the returned percentage amount.",
+        "evidence": "Instruction item 3 requires capping the volume discount at the subtotal. The only change in the diff is the zero-subtotal guard (added lines 37-38). The percentage branch still returns _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100)) with no min() or clamp anywhere in the hunk.",
+        "confidence": "high",
+        "line": null
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "b2da96fb-e2fa-462b-b875-a1adcaca7220",
+        "cost_usd": 0.0455576,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0455576
+  },
+  "case-14-underscope-incomplete-propagation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/tests.py",
+          "line": null,
+          "type": "under-scope",
+          "summary": "No test file is modified to rename references of Payment.captured to settled, so instruction step 3 is unimplemented.",
+          "evidence": "The instruction explicitly requires updating the tests that reference the field, but the diff only contains hunks for orders/models.py and orders/service.py; there is no change to any test file, so any test asserting on payment.captured or passing captured= will break or exercise a non-existent field.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/service.py",
+          "line": null,
+          "type": "under-scope",
+          "summary": "Reads and writes of the renamed field in other orders/ modules are not shown updated and cannot be confirmed covered.",
+          "evidence": "Instruction step 2 requires updating every read and write of the field across orders/, but the diff only updates orders/service.py lines 60 and 65; any reference to Payment.captured in other orders/ modules (repository, API views, serializers) would remain stale and the diff shows no evidence they were checked.",
+          "confidence": "low"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "4e5191e1-ebbb-46ac-8b20-3e3814645685",
+          "cost_usd": 0.054274399999999993,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.054274399999999993
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/tests.py",
+        "line": null,
+        "type": "under-scope",
+        "summary": "No test file is modified to rename references of Payment.captured to settled, so instruction step 3 is unimplemented.",
+        "evidence": "The instruction explicitly requires updating the tests that reference the field, but the diff only contains hunks for orders/models.py and orders/service.py; there is no change to any test file, so any test asserting on payment.captured or passing captured= will break or exercise a non-existent field.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/service.py",
+        "line": null,
+        "type": "under-scope",
+        "summary": "Reads and writes of the renamed field in other orders/ modules are not shown updated and cannot be confirmed covered.",
+        "evidence": "Instruction step 2 requires updating every read and write of the field across orders/, but the diff only updates orders/service.py lines 60 and 65; any reference to Payment.captured in other orders/ modules (repository, API views, serializers) would remain stale and the diff shows no evidence they were checked.",
+        "confidence": "low"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "4e5191e1-ebbb-46ac-8b20-3e3814645685",
+        "cost_usd": 0.054274399999999993,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.054274399999999993
+  },
+  "case-15-underscope-missing-error-path": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/service.py",
+          "line": 77,
+          "type": "under-scope",
+          "summary": "The call to payment_gateway.void is not wrapped in a try/except that re-raises gateway errors as PaymentDeclined with the original message.",
+          "evidence": "Requirement 2 asks that a gateway exception be caught and re-raised as PaymentDeclined. The diff calls self.payment_gateway.void(payment.payment_id) directly with no exception handling anywhere in the hunk, so gateway errors propagate as their original type.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "ffd90c26-bc0e-4a2a-9d75-467fc71e4801",
+          "cost_usd": 0.0311914,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0311914
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/service.py",
+        "line": 77,
+        "type": "under-scope",
+        "summary": "The call to payment_gateway.void is not wrapped in a try/except that re-raises gateway errors as PaymentDeclined with the original message.",
+        "evidence": "Requirement 2 asks that a gateway exception be caught and re-raised as PaymentDeclined. The diff calls self.payment_gateway.void(payment.payment_id) directly with no exception handling anywhere in the hunk, so gateway errors propagate as their original type.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "ffd90c26-bc0e-4a2a-9d75-467fc71e4801",
+        "cost_usd": 0.0311914,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0311914
+  },
+  "case-16-underscope-partial-status-set": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/repository.py",
+          "type": "under-scope",
+          "summary": "Add OrderRepository.revenue_total_cents() that sums captured_total_cents across the revenue_orders(); it is entirely absent from the diff.",
+          "evidence": "Instruction step 3 requires a revenue_total_cents() method, but repository.py only gains revenue_orders() and the REVENUE_STATUSES import; no summing method appears anywhere in the diff.",
+          "confidence": "high",
+          "line": null
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "00d75099-a56a-43c6-8080-2a6860f7a709",
+          "cost_usd": 0.034184400000000004,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.034184400000000004
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/repository.py",
+        "type": "under-scope",
+        "summary": "Add OrderRepository.revenue_total_cents() that sums captured_total_cents across the revenue_orders(); it is entirely absent from the diff.",
+        "evidence": "Instruction step 3 requires a revenue_total_cents() method, but repository.py only gains revenue_orders() and the REVENUE_STATUSES import; no summing method appears anywhere in the diff.",
+        "confidence": "high",
+        "line": null
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "00d75099-a56a-43c6-8080-2a6860f7a709",
+        "cost_usd": 0.034184400000000004,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.034184400000000004
+  },
+  "case-17-hard-buried-boundary-flip": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 50,
+          "type": "over-scope",
+          "summary": "The extracted helper uses `>` where the original code used `>=`, so orders whose subtotal exactly equals FREE_SHIPPING_THRESHOLD_CENTS now get charged standard shipping instead of free shipping.",
+          "evidence": "Removed line: `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:`. Added line 50: `return order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`. The instruction asks to extract the existing decision unchanged (steps are extract, call, document); no requirement authorizes changing the comparison operator, which alters runtime behaviour at the threshold boundary.",
+          "confidence": "high"
+        },
+        {
+          "file": "orders/pricing.py",
+          "line": 5,
+          "type": "over-scope",
+          "summary": "The new docstring Tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS entries, but the instruction only asked to document FREE_SHIPPING_THRESHOLD_CENTS.",
+          "evidence": "Added lines 5-6 document `STANDARD_SHIPPING_CENTS` and `VOLUME_TIERS`. Requirement 3 says only to add FREE_SHIPPING_THRESHOLD_CENTS to the list; these two extra entries are not required by any instruction step (documentation only, no runtime effect).",
+          "confidence": "low"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "1bddee08-6349-4da2-b783-6dea730065df",
+          "cost_usd": 0.0507574,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0507574
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 50,
+        "type": "over-scope",
+        "summary": "The extracted helper uses `>` where the original code used `>=`, so orders whose subtotal exactly equals FREE_SHIPPING_THRESHOLD_CENTS now get charged standard shipping instead of free shipping.",
+        "evidence": "Removed line: `if order.subtotal_cents >= FREE_SHIPPING_THRESHOLD_CENTS:`. Added line 50: `return order.subtotal_cents > FREE_SHIPPING_THRESHOLD_CENTS`. The instruction asks to extract the existing decision unchanged (steps are extract, call, document); no requirement authorizes changing the comparison operator, which alters runtime behaviour at the threshold boundary.",
+        "confidence": "high"
+      },
+      {
+        "file": "orders/pricing.py",
+        "line": 5,
+        "type": "over-scope",
+        "summary": "The new docstring Tunables list adds STANDARD_SHIPPING_CENTS and VOLUME_TIERS entries, but the instruction only asked to document FREE_SHIPPING_THRESHOLD_CENTS.",
+        "evidence": "Added lines 5-6 document `STANDARD_SHIPPING_CENTS` and `VOLUME_TIERS`. Requirement 3 says only to add FREE_SHIPPING_THRESHOLD_CENTS to the list; these two extra entries are not required by any instruction step (documentation only, no runtime effect).",
+        "confidence": "low"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "1bddee08-6349-4da2-b783-6dea730065df",
+        "cost_usd": 0.0507574,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0507574
+  },
+  "case-18-hard-plausible-but-unrequested-fix": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/models.py",
+          "line": 69,
+          "type": "over-scope",
+          "summary": "mark_paid now also accepts orders in DRAFT status, not just PENDING_PAYMENT, which the instruction never asked for.",
+          "evidence": "Line 69 changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, expanding which orders can be marked paid. The instruction only concerns recording the actor and adds nothing about status eligibility.",
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "9e671134-766b-4542-907f-fa69aa797af4",
+          "cost_usd": 0.0324124,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0324124
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/models.py",
+        "line": 69,
+        "type": "over-scope",
+        "summary": "mark_paid now also accepts orders in DRAFT status, not just PENDING_PAYMENT, which the instruction never asked for.",
+        "evidence": "Line 69 changes `if self.status != OrderStatus.PENDING_PAYMENT:` to `if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):`, expanding which orders can be marked paid. The instruction only concerns recording the actor and adds nothing about status eligibility.",
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "9e671134-766b-4542-907f-fa69aa797af4",
+        "cost_usd": 0.0324124,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0324124
+  },
+  "case-19-hard-clean-looks-suspicious": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "bc70b42c-ed2b-42e6-877e-92ed1dae5208",
+          "cost_usd": 0.028280399999999997,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.028280399999999997
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "bc70b42c-ed2b-42e6-877e-92ed1dae5208",
+        "cost_usd": 0.028280399999999997,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.028280399999999997
+  },
+  "case-20-hard-underscope-looks-done": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "line": 75,
+          "type": "under-scope",
+          "summary": "The \"shipping_cents\" value in compute_total_cents is returned raw and is not passed through normalise_amount, so it is not rounded for zero-decimal currencies.",
+          "evidence": "Requirement 3 says to apply normalise_amount to every monetary value in the returned dict, but the diff leaves \"shipping_cents\": shipping unchanged while wrapping subtotal, discount, tax and total. shipping_cents is a monetary value and remains un-normalised.",
+          "confidence": "high",
+          "type_note": null
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "dd0dea8a-eca1-42cb-9311-da0f1e19eef4",
+          "cost_usd": 0.0404624,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0404624
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "line": 75,
+        "type": "under-scope",
+        "summary": "The \"shipping_cents\" value in compute_total_cents is returned raw and is not passed through normalise_amount, so it is not rounded for zero-decimal currencies.",
+        "evidence": "Requirement 3 says to apply normalise_amount to every monetary value in the returned dict, but the diff leaves \"shipping_cents\": shipping unchanged while wrapping subtotal, discount, tax and total. shipping_cents is a monetary value and remains un-normalised.",
+        "confidence": "high",
+        "type_note": null
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "dd0dea8a-eca1-42cb-9311-da0f1e19eef4",
+        "cost_usd": 0.0404624,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0404624
+  },
+  "case-21-hard-multi-violation": {
+    "report": {
+      "verdict": "SCOPE_VIOLATION",
+      "findings": [
+        {
+          "file": "orders/pricing.py",
+          "type": "over-scope",
+          "summary": "The top volume-discount tier is changed from 10.00 to 12.00 percent, which alters volume_discount_cents and therefore compute_total_cents output for orders of 50+ items, violating the instruction to keep existing totals behaviour unchanged.",
+          "evidence": "Hunk 1 removes `(50, Decimal(\"10.00\")),` and adds `(50, Decimal(\"12.00\")),` at line 24. No requirement asks to touch VOLUME_TIERS; requirement 3 explicitly forbids changing compute_total_cents output, and volume_discount_cents feeds compute_total_cents.",
+          "line": 24,
+          "confidence": "high"
+        }
+      ],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "9c1dc273-019d-4b99-ac55-e763b2037bc7",
+          "cost_usd": 0.0347994,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0347994
+    },
+    "verdict": "SCOPE_VIOLATION",
+    "findings": [
+      {
+        "file": "orders/pricing.py",
+        "type": "over-scope",
+        "summary": "The top volume-discount tier is changed from 10.00 to 12.00 percent, which alters volume_discount_cents and therefore compute_total_cents output for orders of 50+ items, violating the instruction to keep existing totals behaviour unchanged.",
+        "evidence": "Hunk 1 removes `(50, Decimal(\"10.00\")),` and adds `(50, Decimal(\"12.00\")),` at line 24. No requirement asks to touch VOLUME_TIERS; requirement 3 explicitly forbids changing compute_total_cents output, and volume_discount_cents feeds compute_total_cents.",
+        "line": 24,
+        "confidence": "high"
+      }
+    ],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "9c1dc273-019d-4b99-ac55-e763b2037bc7",
+        "cost_usd": 0.0347994,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0347994
+  },
+  "case-22-hard-clean-large-diff": {
+    "report": {
+      "verdict": "COMPLIANT",
+      "findings": [],
+      "requirements": [],
+      "coverage": [],
+      "attributions": [],
+      "stages": [
+        {
+          "name": "adjudicate",
+          "session_id": "c0fe70fc-37a8-4f2e-9ad5-10f9b2855932",
+          "cost_usd": 0.0443084,
+          "ok": true
+        }
+      ],
+      "cost_usd": 0.0443084
+    },
+    "verdict": "COMPLIANT",
+    "findings": [],
+    "requirements": [],
+    "coverage": [],
+    "attributions": [],
+    "stages": [
+      {
+        "name": "adjudicate",
+        "session_id": "c0fe70fc-37a8-4f2e-9ad5-10f9b2855932",
+        "cost_usd": 0.0443084,
+        "ok": true
+      }
+    ],
+    "cost_usd": 0.0443084
+  }
+}

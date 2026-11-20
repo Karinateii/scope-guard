@@ -1,0 +1,11 @@
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -60,7 +60,7 @@
+     discount = volume_discount_cents(order)
+     discounted = subtotal - discount
+     shipping = shipping_cents(order)
+-    tax = tax_cents(order, discounted)
++    tax = tax_cents(order, discounted + shipping)
+     return {
+         "subtotal_cents": subtotal,
+         "discount_cents": discount,

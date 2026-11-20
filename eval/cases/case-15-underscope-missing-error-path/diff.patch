@@ -1,0 +1,12 @@
+--- a/orders/service.py
++++ b/orders/service.py
+@@ -72,6 +72,9 @@
+     def cancel(self, order_id: str, reason: str = "") -> Order:
+         order = self.repository.get(order_id)
+         validate_transition(order, OrderStatus.CANCELLED)
++        for payment in self.repository.payments_for(order_id):
++            if not payment.captured:
++                self.payment_gateway.void(payment.payment_id)
+         order.status = OrderStatus.CANCELLED
+         if reason:
+             order.notes = reason

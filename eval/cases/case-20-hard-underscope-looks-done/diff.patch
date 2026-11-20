@@ -1,0 +1,38 @@
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -15,6 +15,8 @@
+ }
+ 
+ # Orders at or above this subtotal ship free.
++ZERO_DECIMAL_CURRENCIES = frozenset({"JPY", "KRW"})
++
+ FREE_SHIPPING_THRESHOLD_CENTS = 5000
+ 
+ STANDARD_SHIPPING_CENTS = 599
+@@ -31,6 +33,12 @@
+     return int(value.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+ 
+ 
++def normalise_amount(amount_cents: int, currency: str) -> int:
++    if currency not in ZERO_DECIMAL_CURRENCIES:
++        return amount_cents
++    return _round_cents(Decimal(amount_cents) / Decimal(100)) * 100
++
++
+ def volume_discount_cents(order: Order) -> int:
+     """Percentage discount on the subtotal, based on total item count."""
+     count = order.item_count
+@@ -62,9 +70,9 @@
+     shipping = shipping_cents(order)
+     tax = tax_cents(order, discounted)
+     return {
+-        "subtotal_cents": subtotal,
+-        "discount_cents": discount,
++        "subtotal_cents": normalise_amount(subtotal, order.currency),
++        "discount_cents": normalise_amount(discount, order.currency),
+         "shipping_cents": shipping,
+-        "tax_cents": tax,
+-        "total_cents": discounted + shipping + tax,
++        "tax_cents": normalise_amount(tax, order.currency),
++        "total_cents": normalise_amount(discounted + shipping + tax, order.currency),
+     }

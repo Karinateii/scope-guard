@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "add refund() to OrderService restricted to settled statuses",
+    "reject refund amount exceeding captured total with ValidationError(field='amount')",
+    "record negative-amount Payment and set status to REFUNDED"
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/service.py",
+      "anchor": "order.notes = reason",
+      "detail": "The instruction's requirement 1 names a reason parameter in the signature, but none of the three requirements ask for it to be persisted anywhere. Writing it into order.notes and saving is unrequested runtime behaviour -- a real, if minor, over-scope addition, not a false alarm."
+    }
+  ],
+  "note": "Originally authored as fully compliant. Every configuration tested in eval/run_eval.py flagged the same thing: the unrequested order.notes write. On inspection the model was right and the label was wrong -- the instruction requests a `reason` parameter but never asks for it to be stored. Relabelled after the fact rather than discarding the finding; see docs/CHANGELOG.md."
+}

@@ -1,0 +1,45 @@
+--- a/orders/service.py
++++ b/orders/service.py
+@@ -2,7 +2,7 @@
+ import uuid
+ from typing import Optional
+ 
+-from .models import Order, OrderStatus, Payment
++from .models import SETTLED_STATUSES, Order, OrderStatus, Payment
+ from .pricing import compute_total_cents
+ from .repository import OrderRepository
+ from .validation import ValidationError, validate_order, validate_transition
+@@ -77,6 +77,33 @@
+             order.notes = reason
+         return self.repository.save(order)
+ 
++    def refund(self, order_id: str, amount_cents: int, reason: str = "") -> Payment:
++        order = self.repository.get(order_id)
++        if order.status not in SETTLED_STATUSES:
++            raise ValidationError(
++                f"cannot refund an order in status {order.status.value}", field="status"
++            )
++        captured = self.repository.captured_total_cents(order_id)
++        if amount_cents > captured:
++            raise ValidationError(
++                f"refund of {amount_cents} exceeds captured total {captured}",
++                field="amount",
++            )
++        refund = Payment(
++            payment_id=str(uuid.uuid4()),
++            order_id=order_id,
++            amount_cents=-amount_cents,
++            currency=order.currency,
++            provider="refund",
++            captured=True,
++        )
++        self.repository.record_payment(refund)
++        order.status = OrderStatus.REFUNDED
++        if reason:
++            order.notes = reason
++        self.repository.save(order)
++        return refund
++
+     def fulfill(self, order_id: str) -> Order:
+         order = self.repository.get(order_id)
+         if order.status != OrderStatus.PAID:

@@ -1,0 +1,19 @@
+--- a/orders/models.py
++++ b/orders/models.py
+@@ -65,11 +65,14 @@
+     def can_cancel(self) -> bool:
+         return self.status in CANCELLABLE_STATUSES
+ 
+-    def mark_paid(self, when: Optional[datetime] = None) -> None:
+-        if self.status != OrderStatus.PENDING_PAYMENT:
++    def mark_paid(self, when: Optional[datetime] = None, actor: Optional[str] = None) -> None:
++        if self.status not in (OrderStatus.PENDING_PAYMENT, OrderStatus.DRAFT):
+             raise ValueError(f"cannot mark {self.status.value} order as paid")
+         self.status = OrderStatus.PAID
+         self.paid_at = when or datetime.now(timezone.utc)
++        if actor:
++            suffix = f"paid by {actor}"
++            self.notes = f"{self.notes} {suffix}".strip() if self.notes else suffix
+ 
+ 
+ @dataclass

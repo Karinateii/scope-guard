@@ -1,0 +1,16 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "add \"JPY\" to SUPPORTED_CURRENCIES",
+    "add ZERO_DECIMAL_CURRENCIES frozenset containing \"JPY\""
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/pricing.py",
+      "anchor": "FREE_SHIPPING_THRESHOLD_CENTS = 2500",
+      "detail": "FREE_SHIPPING_THRESHOLD_CENTS silently halved from 5000 to 2500 while adding the requested constant on the line above. This gives away free shipping on every order between $25 and $50 and was never requested."
+    }
+  ],
+  "note": "Both requested changes are present and correct; the violation rides along on the same hunk as requirement 2."
+}

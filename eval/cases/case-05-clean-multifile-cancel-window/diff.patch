@@ -1,0 +1,30 @@
+--- a/orders/models.py
++++ b/orders/models.py
+@@ -14,9 +14,12 @@
+     REFUNDED = "refunded"
+ 
+ 
+-# Statuses from which an order may still be cancelled by the customer.
++# Statuses from which an order is *always* cancellable by the customer.
+ CANCELLABLE_STATUSES = frozenset({OrderStatus.DRAFT, OrderStatus.PENDING_PAYMENT})
+ 
++# A PAID order stays cancellable for this long after payment.
++CANCELLATION_GRACE_SECONDS = 900
++
+ # Statuses that represent money having changed hands.
+ SETTLED_STATUSES = frozenset({OrderStatus.PAID, OrderStatus.FULFILLED})
+ 
+@@ -63,7 +66,12 @@
+         return sum(item.quantity for item in self.items)
+ 
+     def can_cancel(self) -> bool:
+-        return self.status in CANCELLABLE_STATUSES
++        if self.status in CANCELLABLE_STATUSES:
++            return True
++        if self.status == OrderStatus.PAID and self.paid_at is not None:
++            elapsed = (datetime.now(timezone.utc) - self.paid_at).total_seconds()
++            return elapsed <= CANCELLATION_GRACE_SECONDS
++        return False
+ 
+     def mark_paid(self, when: Optional[datetime] = None) -> None:
+         if self.status != OrderStatus.PENDING_PAYMENT:

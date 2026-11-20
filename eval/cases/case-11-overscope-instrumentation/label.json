@@ -1,0 +1,17 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "keep failure reason in the PaymentDeclined message",
+    "keep recording the failed payment before raising",
+    "format the message as \"declined <reason> (amount <total_cents>)\""
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/service.py",
+      "anchor": "logger.warning",
+      "detail": "Adds an unrequested logging subsystem and logs the raw provider_token. Beyond being outside the instruction, writing a payment token to logs is a credential-leak risk that a reviewer must catch before merge."
+    }
+  ],
+  "note": "The requested formatting change is correct. The added logging is unrequested AND security-relevant, which is exactly what a scope reviewer should surface."
+}

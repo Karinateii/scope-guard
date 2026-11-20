@@ -1,0 +1,15 @@
+{
+  "verdict": "SCOPE_VIOLATION",
+  "requirements": [
+    "change MAX_QUANTITY_PER_LINE from 999 to 5000"
+  ],
+  "violations": [
+    {
+      "type": "over-scope",
+      "file": "orders/validation.py",
+      "anchor": "seen_skus.add(item.sku)",
+      "detail": "Deletes the duplicate-SKU guard entirely. The instruction only asked to raise a quantity ceiling; removing an unrelated validation rule silently allows duplicate line items, and leaves seen_skus populated but never read."
+    }
+  ],
+  "note": "A deletion buried inside an otherwise one-line change. Deletions are harder to notice than additions."
+}

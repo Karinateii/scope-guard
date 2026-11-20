@@ -1,0 +1,25 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -5,7 +5,7 @@
+ 
+ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$")
+ 
+-SUPPORTED_CURRENCIES = frozenset({"USD", "EUR", "GBP"})
++SUPPORTED_CURRENCIES = frozenset({"USD", "EUR", "GBP", "JPY"})
+ 
+ # ISO 3166-1 alpha-2 codes we are licensed to sell into.
+ SUPPORTED_COUNTRIES = frozenset({"US", "CA", "GB", "DE", "FR", "NL", "IE"})
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -15,8 +15,10 @@
+ }
+ 
+ # Orders at or above this subtotal ship free.
+-FREE_SHIPPING_THRESHOLD_CENTS = 5000
++ZERO_DECIMAL_CURRENCIES = frozenset({"JPY"})
+ 
++FREE_SHIPPING_THRESHOLD_CENTS = 2500
++
+ STANDARD_SHIPPING_CENTS = 599
+ 
+ # Volume discount tiers: (minimum item count, percentage off).

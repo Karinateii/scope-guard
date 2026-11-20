@@ -1,0 +1,50 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -7,6 +7,9 @@
+ 
+ SUPPORTED_CURRENCIES = frozenset({"USD", "EUR", "GBP"})
+ 
++# Currencies our payment gateway can actually settle.
++GATEWAY_CURRENCIES = frozenset({"USD", "EUR"})
++
+ # ISO 3166-1 alpha-2 codes we are licensed to sell into.
+ SUPPORTED_COUNTRIES = frozenset({"US", "CA", "GB", "DE", "FR", "NL", "IE"})
+ 
+@@ -70,6 +73,13 @@
+     validate_line_items(order.items)
+ 
+ 
++def validate_payable(order: Order) -> None:
++    if order.currency not in GATEWAY_CURRENCIES:
++        raise ValidationError(
++            f"gateway cannot settle {order.currency}", field="currency"
++        )
++
++
+ def validate_transition(order: Order, target: OrderStatus) -> None:
+     if order.status == target:
+         raise ValidationError(f"order is already {target.value}", field="status")
+--- a/orders/service.py
++++ b/orders/service.py
+@@ -5,7 +5,12 @@
+ from .models import Order, OrderStatus, Payment
+ from .pricing import compute_total_cents
+ from .repository import OrderRepository
+-from .validation import ValidationError, validate_order, validate_transition
++from .validation import (
++    ValidationError,
++    validate_order,
++    validate_payable,
++    validate_transition,
++)
+ 
+ 
+ class PaymentDeclined(Exception):
+@@ -45,6 +50,8 @@
+                 f"order {order_id} is not awaiting payment", field="status"
+             )
+ 
++        validate_payable(order)
++
+         breakdown = compute_total_cents(order)
+         amount = breakdown["total_cents"]

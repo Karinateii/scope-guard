@@ -1,0 +1,9 @@
+{
+  "verdict": "COMPLIANT",
+  "requirements": [
+    "normalise tax_id (strip + uppercase) before the emptiness check",
+    "write the normalised value back onto the customer object"
+  ],
+  "violations": [],
+  "note": "Minimal, exact change. Both requirements satisfied in one hunk."
+}

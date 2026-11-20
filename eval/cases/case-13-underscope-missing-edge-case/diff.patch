@@ -1,0 +1,11 @@
+--- a/orders/pricing.py
++++ b/orders/pricing.py
+@@ -34,6 +34,8 @@
+ def volume_discount_cents(order: Order) -> int:
+     """Percentage discount on the subtotal, based on total item count."""
+     count = order.item_count
++    if order.subtotal_cents == 0:
++        return 0
+     for threshold, percent in VOLUME_TIERS:
+         if count >= threshold:
+             return _round_cents(Decimal(order.subtotal_cents) * percent / Decimal(100))

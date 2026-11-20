@@ -1,0 +1,47 @@
+--- a/orders/validation.py
++++ b/orders/validation.py
+@@ -70,6 +70,44 @@
+     validate_line_items(order.items)
+ 
+ 
++class ValidationReport:
++    """Collects every validation failure instead of raising on the first."""
++
++    def __init__(self):
++        self.errors = []
++
++    def add(self, field, message) -> None:
++        self.errors.append((field, message))
++
++    @property
++    def ok(self) -> bool:
++        return not self.errors
++
++    def raise_if_failed(self) -> None:
++        if self.errors:
++            field, message = self.errors[0]
++            raise ValidationError(message, field=field)
++
++
++def validate_order_collecting(order: Order) -> ValidationReport:
++    report = ValidationReport()
++
++    if order.currency not in SUPPORTED_CURRENCIES:
++        report.add("currency", f"unsupported currency: {order.currency}")
++
++    try:
++        validate_customer(order.customer)
++    except ValidationError as exc:
++        report.add(exc.field, str(exc))
++
++    try:
++        validate_line_items(order.items)
++    except ValidationError as exc:
++        report.add(exc.field, str(exc))
++
++    return report
++
++
+ def validate_transition(order: Order, target: OrderStatus) -> None:
+     if order.status == target:
+         raise ValidationError(f"order is already {target.value}", field="status")
