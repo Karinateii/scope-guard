@@ -1,6 +1,6 @@
 # Scope Guard - evaluation results
 
-22 cases against a 7-module order-processing service: 7 compliant, 15 with a known scope violation (7 over-scope, 6 under-scope, 2 multi-violation/hard).
+22 cases against a small order-processing service: 6 compliant, 16 with a known scope violation. 18 labelled violations in total (10 over-scope, 8 under-scope).
 
 ## Primary outcome: does it find the real violation, without noise?
 
@@ -18,14 +18,14 @@ A reviewer needs both. Recall alone rewards flagging everything; precision alone
 
 ## Behaviour on clean diffs
 
-Seven cases are fully compliant, two of them deliberately alarming (a tax-calculation edit; a 38-line refactor). A reviewer that cries wolf on these gets ignored on the real ones.
+6 cases are fully compliant, two of them deliberately alarming (a tax-calculation edit; a 38-line refactor). A reviewer that cries wolf on these gets ignored on the real ones.
 
 | Metric | baseline | adjudicate | +coverage | +attribution | checklist+attribution | full |
 |---|---|---|---|---|---|---|
 | Clean diffs left alone | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
 | Verdict accuracy | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 
-> Verdict accuracy is reported for completeness but is a weak metric here: 15 of 22 cases are violations, so a reviewer that flags anything suspicious scores well on it without ever naming the real problem. That is exactly what the finding-level metrics above are for.
+> Verdict accuracy is reported for completeness but is a weak metric here: 16 of 22 cases are violations, so a reviewer that flags anything suspicious scores well on it without ever naming the real problem. That is exactly what the finding-level metrics above are for.
 
 ## Per-case: was the real violation found?
 
@@ -44,7 +44,7 @@ Seven cases are fully compliant, two of them deliberately alarming (a tax-calcul
 | 11-overscope-instrumentation | over-scope | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
 | 12-underscope-two-of-three | under-scope | 2/2 | 2/2 | 2/2 | 2/2 | 1/2 | 2/2 |
 | 13-underscope-missing-edge-case | under-scope | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
-| 14-underscope-incomplete-propagation | under-scope | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| 14-underscope-incomplete-propagation | under-scope | 1/2 | 2/2 | 1/2 | 1/2 | 1/2 | 1/2 |
 | 15-underscope-missing-error-path | under-scope | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
 | 16-underscope-partial-status-set | under-scope | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
 | 17-hard-buried-boundary-flip | over-scope | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |

@@ -80,13 +80,16 @@ def load_variant(name):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def write_report(cases, scored):
+def write_report(cases, scored, audits):
     names = list(scored.keys())
     L = []
     L.append("# Scope Guard - evaluation results\n")
-    L.append(f"{len(cases)} cases against a {sum(1 for _ in (HERE/'repo_base').rglob('*.py'))}-module "
-             "order-processing service: 7 compliant, 15 with a known scope violation "
-             "(7 over-scope, 6 under-scope, 2 multi-violation/hard).\n")
+    n_clean = sum(1 for c in cases.values() if c["verdict"] == "COMPLIANT")
+    viols = [v for c in cases.values() for v in (c.get("violations") or [])]
+    n_over = sum(1 for v in viols if v["type"] == "over-scope")
+    L.append(f"{len(cases)} cases against a small order-processing service: {n_clean} compliant, "
+             f"{len(cases) - n_clean} with a known scope violation. {len(viols)} labelled violations "
+             f"in total ({n_over} over-scope, {len(viols) - n_over} under-scope).\n")
 
     L.append("## Primary outcome: does it find the real violation, without noise?\n")
     L.append("A reviewer needs both. Recall alone rewards flagging everything; precision "
@@ -110,7 +113,7 @@ def write_report(cases, scored):
     L.append("")
 
     L.append("## Behaviour on clean diffs\n")
-    L.append("Seven cases are fully compliant, two of them deliberately alarming "
+    L.append(f"{n_clean} cases are fully compliant, two of them deliberately alarming "
              "(a tax-calculation edit; a 38-line refactor). A reviewer that cries wolf "
              "on these gets ignored on the real ones.\n")
     L.append("| Metric | " + " | ".join(names) + " |")
@@ -121,7 +124,7 @@ def write_report(cases, scored):
     L.append("| Verdict accuracy | " + " | ".join(fmt(scored[n]["verdict_accuracy"]) for n in names) + " |")
     L.append("")
     L.append("> Verdict accuracy is reported for completeness but is a weak metric here: "
-             "15 of 22 cases are violations, so a reviewer that flags anything suspicious "
+             f"{len(cases) - n_clean} of {len(cases)} cases are violations, so a reviewer that flags anything suspicious "
              "scores well on it without ever naming the real problem. That is exactly what "
              "the finding-level metrics above are for.\n")
 
@@ -139,11 +142,10 @@ def write_report(cases, scored):
             if label["verdict"] == "COMPLIANT":
                 row.append("quiet" if not findings else f"{len(findings)} false alarm(s)")
             else:
-                from score import finding_matches
-                found = sum(
-                    1 for v in label["violations"]
-                    if any(finding_matches(f, v)[0] for f in findings)
-                )
+                # Same one-to-one matching as the headline metrics: a finding
+                # can only count towards one labelled violation.
+                matches = audits[n][cid]["matches"]
+                found = sum(1 for m in matches if m["finding"] is not None)
                 row.append(f"{found}/{len(label['violations'])}")
         L.append("| " + " | ".join(row) + " |")
 
@@ -175,7 +177,7 @@ def main():
         scored[name], audits[name] = score_run(res, cases)
 
     (RESULTS / "match_audit.json").write_text(json.dumps(audits, indent=2))
-    write_report(cases, scored)
+    write_report(cases, scored, audits)
 
     print()
     hdr = f"{'variant':<14}" + "".join(f"{k:>12}" for k in ["recall", "precision", "F1", "noise"])
